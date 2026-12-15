@@ -255,6 +255,7 @@ html[dir=ltr] .l,html[dir=ltr] .cat{text-align:left}
 html[dir=ltr] .l .st,html[dir=ltr] .cat .go{margin-right:0;margin-left:auto}
 html[dir=ltr] .rules ol{padding-right:0;padding-left:22px}
 html[dir=ltr] .rules td:first-child{padding-left:4px;padding-right:10px}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -412,7 +413,7 @@ const NOSIG=T('בלי סימנים','No sharps or flats');
 if(EN){document.documentElement.lang='en';document.documentElement.dir='ltr';document.title=APP}
 
 // ===== Strings =====
-const VERSION='v1.35';
+const VERSION='v1.37';
 const S={
   modes:{major:"מז'ור",minor:'מינור',harm:'מינור הרמוני',mel:'מינור מלודי'},
   levels:['קל','בינוני','קשה','קשה מאוד','מאסטר'],
@@ -458,9 +459,9 @@ const ROUND=10;
 const PW_H='poy8gi';function pwHash(t){let h=7;for(const c of t)h=(h*131+c.charCodeAt(0))%2176782335;return h.toString(36)}
 
 // ===== Storage =====
-const DEF={xp:0,stars:{},streak:0,last:'',theme:'auto',sound:true,seen:{}};
+const newDef=()=>({xp:0,stars:{},streak:0,last:'',theme:'auto',sound:true,seen:{}}); // v1.37: a fresh object every time, so a reset really clears the stars
 let st=load();st.seen=Object.assign({},st.seen);
-function load(){try{return Object.assign({},DEF,JSON.parse(localStorage.getItem('harmonyQuest')||'{}'))}catch(e){return {...DEF}}}
+function load(){try{return Object.assign(newDef(),JSON.parse(localStorage.getItem('harmonyQuest')||'{}'))}catch(e){return newDef()}}
 function save(){try{localStorage.setItem('harmonyQuest',JSON.stringify(st))}catch(e){}}
 function starsOf(g,l){return st.stars[g+l]||0}
 function unlocked(g,l){return st.unlockAll||l===0||starsOf(g,l-1)>=2}
@@ -495,8 +496,9 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme)
 // ===== Audio =====
 let AC=null;
 function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC}
+let FORCE=false; // v1.37: a tap that asks to hear a chord plays even when sounds are off
 function tone(freq,t0,dur,type='triangle',vol=.18){
-  const c=ac();if(!c||!st.sound)return;
+  const c=ac();if(!c||(!st.sound&&!FORCE))return;
   const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=freq;
   g.gain.setValueAtTime(0,c.currentTime+t0);g.gain.linearRampToValueAtTime(vol,c.currentTime+t0+.015);
   g.gain.exponentialRampToValueAtTime(.001,c.currentTime+t0+dur);
@@ -519,10 +521,12 @@ function sfx(k){
 }
 
 // ===== FX: confetti =====
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
 const fx=$('fx'),fc=fx.getContext('2d');let parts=[],fxOn=false;
 function rs(){fx.width=innerWidth*devicePixelRatio;fx.height=innerHeight*devicePixelRatio}addEventListener('resize',rs);rs();
 const COLS=['#FF5E5B','#FFD23F','#4ECDC4','#8EC5FF','#B9F18C','#D7B8FF','#FF9F80'];
 function burst(x,y,n=40,spread=1){
+  if(RM.matches)return;
   const d=devicePixelRatio;
   for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=(4+Math.random()*7)*spread;
     parts.push({x:x*d,y:y*d,vx:Math.cos(a)*v*d,vy:(Math.sin(a)*v-5)*d,r:(4+Math.random()*5)*d,c:pick(COLS),rot:Math.random()*6,vr:Math.random()*.4-.2,life:90+rnd(40),shape:rnd(3)})}
@@ -554,7 +558,8 @@ const CATS=[
  {id:'modes',name:T('מודוסים','Modes'),ic:'🌀',col:'#7FE0D3',games:['mode']}];
 function renderHome(){
   $('xp').textContent='⭐ '+st.xp.toLocaleString();$('xp2').textContent=$('xp').textContent;
-  $('streak').textContent='🔥 '+st.streak+(EN?(st.streak===1?' day':' days'):(st.streak===1?' יום':' ימים'));
+  const sk=[new Date().toDateString(),new Date(Date.now()-864e5).toDateString()].includes(st.last)?st.streak:0;
+  $('streak').textContent='🔥 '+sk+(EN?(sk===1?' day':' days'):(sk===1?' יום':' ימים'));
   $('homeTag').textContent=S.greet[0];
   const inCat=CATS.find(c=>c.id===curCat);
   const pl=Math.floor(st.xp/250)+1,px=st.xp%250;
@@ -836,7 +841,7 @@ function genKey(l,used){
    render(stage){
     stage.innerHTML=`<div class="q">${T('לאן שייכים?','Where do they belong?')}</div><div class="hint">${T('לאיזה סולם שייכים כל האקורדים?','Which key do all the chords belong to?')}</div>
     <div class="chords">${chs.map((c,i)=>`<button class="ch" style="animation-delay:${i*.08}s" data-i="${i}">${c.sym}</button>`).join('')}</div><div class="small-hint">${T('לחץ על אקורד כדי לשמוע','Tap a chord to hear it')}</div>`;
-    stage.querySelectorAll('.ch').forEach(b=>b.onclick=()=>{playChord(chs[+b.dataset.i]);b.classList.remove('sing');void b.offsetWidth;b.classList.add('sing')});
+    stage.querySelectorAll('.ch').forEach(b=>b.onclick=()=>{hear(chs[+b.dataset.i]);b.classList.remove('sing');void b.offsetWidth;b.classList.add('sing')});
     answerButtons(stage,opts,target.id,(ok,k,b)=>ok?good(b):bad(b,whyKey(target,k,chs,seventh,jazz)));
    },
    timeout(){R.busy=true;bad($('stage'),TIMEUP+whyKey(target,null,chs,seventh,jazz))}
@@ -920,8 +925,8 @@ function genFill(l,used){
       return `<div class="slotw"><button class="${cls}" data-d="${d}">${!miss?cH(c):f?cH(f):'?'}</button><span class="rn">${showRN?roman(d,c):''}</span></div>`}).join('');
     st_.querySelectorAll('.sl').forEach(fitSlot);
     $('hand').innerHTML=phase==='row'?chips.map((c,i)=>`<button class="chip${Object.values(fill).includes(c)?' used':''}" data-i="${i}" style="animation-delay:${i*.05}s">${c.sym}</button>`).join(''):'';
-    st_.querySelectorAll('.sl').forEach(b=>b.onclick=()=>{const d=+b.dataset.d;if(phase!=='row'){playChord(set[d]);return}
-      if(!toFill.includes(d)){playChord(set[d]);return}
+    st_.querySelectorAll('.sl').forEach(b=>b.onclick=()=>{const d=+b.dataset.d;if(phase!=='row'){hear(set[d]);return}
+      if(!toFill.includes(d)){hear(set[d]);return}
       sfx('tap');if(fill[d]){delete fill[d];sel=toFill.find(x=>!fill[x])}else sel=d;draw()});
     const put=(c,slot)=>{if(slot==null)return;fill[slot]=c;lastD=slot;sel=toFill.find(x=>!fill[x]);draw();lastD=null};
     $('hand').querySelectorAll('.chip').forEach(b=>{const c=chips[+b.dataset.i];bindChip(b,
@@ -1092,7 +1097,7 @@ function genDeg(l,used){
       <div class="chords"><button class="ch">${ch.sym}</button></div>`;
     else stage.innerHTML=`<div class="q">${T('איזה אקורד?','Which chord?')}</div><div class="hint">${T('בסולם','In')} ${keyLabel(target)}</div>
       <div class="chords"><button class="ch">${roman(d,ch)}</button></div>`;
-    if(!rev)stage.querySelector('.ch').onclick=()=>playChord(ch);
+    if(!rev)stage.querySelector('.ch').onclick=()=>hear(ch);
     choiceBtns(stage,items,cid,(ok,b,pickedId)=>ok?good(b):bad(b,whyDeg(pickedId)));
    },
    timeout(){R.busy=true;bad($('stage'),TIMEUP+whyDeg(null))}
@@ -1219,7 +1224,7 @@ function genChordScale(used){
    render(stage){
     stage.innerHTML=`<div class="q">${T('איזה סולם?','Which scale?')}</div><div class="hint">${T('על האקורד המסומן','For the highlighted chord')}</div>
     <div class="chords prog">${prog.map((c,i)=>`<button class="ch${i===hi?' hl':''}" data-i="${i}">${c.sym}</button>`).join('<span class="arr">›</span>')}</div>`;
-    stage.querySelectorAll('.ch').forEach(b=>b.onclick=()=>playChord(prog[+b.dataset.i]));
+    stage.querySelectorAll('.ch').forEach(b=>b.onclick=()=>hear(prog[+b.dataset.i]));
     choiceBtns(stage,items,ty,(ok,b)=>ok?good(b):bad(b,why+scaleWhy(t,ty,'')));
    },
    timeout(){R.busy=true;bad($('stage'),TIMEUP+why+scaleWhy(t,ty,''))}
@@ -1398,7 +1403,7 @@ function genProgMaster(used){
    render(stage){
     stage.innerHTML=`<div class="q">${T('מה התפקיד?',"What's its role?")}</div><div class="hint">${T('של האקורד המסומן – הסולם לא כתוב','Of the highlighted chord – the key is not shown')}</div>
     <div class="chords prog pmaster">${seq.map((c,k)=>`<span class="cg"><button class="ch${k===hi?' hl':''}" data-i="${k}">${c.sym}</button>${k<seq.length-1?'<span class="arr">›</span>':''}</span>`).join('')}</div>`;
-    stage.querySelectorAll('.ch').forEach(b=>b.onclick=()=>playChord(seq[+b.dataset.i]));
+    stage.querySelectorAll('.ch').forEach(b=>b.onclick=()=>hear(seq[+b.dataset.i]));
     choiceBtns(stage,items,'r'+ALLR.indexOf(role),(ok,b)=>ok?good(b):bad(b,why()));
    },
    timeout(){R.busy=true;bad($('stage'),TIMEUP+why())}
@@ -1477,7 +1482,7 @@ function genChord(l,used){
    render(stage){
     stage.innerHTML=`<div class="q">${T('בנה את האקורד','Build the chord')}</div><div class="chords"><button class="ch">${ch.sym}</button></div>
     <div class="slots pslots" id="slots" style="max-width:340px;margin-left:auto;margin-right:auto"></div><div class="hand" id="hand"></div><div id="g3b"></div>`;
-    stage.querySelector('.ch').onclick=()=>playChord(ch);
+    stage.querySelector('.ch').onclick=()=>hear(ch);
     draw();
    },
    timeout(){R.busy=true;bad($('stage'),TIMEUP+why())}
@@ -1514,6 +1519,9 @@ function genChord(l,used){
     return h;
   }
 }
+
+// ===== v1.37: a tap that asks to hear a chord plays even when sounds are off =====
+function hear(ch,t0=0){FORCE=true;playChord(ch,t0);FORCE=false}
 
 // ===== Warm-up: a basics check =====
 const WARM_G={id:'warm',name:T('חימום','Warm-up'),ic:'🔥'};
@@ -1594,7 +1602,7 @@ function warmSig(t,used){
 }
 function warmFinish(){
   stopTimer();$('prog').style.width='100%';$('hearts').style.visibility='';
-  st.warmT=st.warmT||{};st.warmT[R.topic]=`${R.correct}/10`;const today=new Date().toDateString(),y=new Date(Date.now()-864e5).toDateString();
+  st.warmT=st.warmT||{};if(!st.warmT[R.topic]||R.correct>=parseInt(st.warmT[R.topic]))st.warmT[R.topic]=`${R.correct}/10`;const today=new Date().toDateString(),y=new Date(Date.now()-864e5).toDateString();
   if(st.last!==today){st.streak=st.last===y?st.streak+1:1;st.last=today}save();
   $('resMsg').textContent=R.correct>=9?T('בסיס חזק!','Solid basics!'):R.correct>=7?T('יפה מאוד!','Very nice!'):T('יש על מה לעבוד','Room to improve');
   $('resStars').style.display='none';
@@ -1609,7 +1617,7 @@ function backupCode(){const d=Object.assign({},st);delete d.unlockAll;delete d.h
 function readBackup(t){t=(t||'').trim().replace(/\s+/g,'');let d;
   if(/^HQ1-/.test(t))d=JSON.parse(b64d(t.slice(4)));else d=JSON.parse(t);
   if(!d||typeof d.stars!=='object')throw 0;delete d.unlockAll;delete d.hw;delete d.lang;return d}
-function applyBackup(d){st=Object.assign({},DEF,d,{theme:st.theme,sound:st.sound,lang:st.lang});st.seen=Object.assign({},st.seen);save();applyTheme();renderHome();toast(T('ההתקדמות נטענה','Progress loaded'));$('veil').classList.remove('on')}
+function applyBackup(d){st=Object.assign(newDef(),d,{theme:st.theme,sound:st.sound,lang:st.lang});st.seen=Object.assign({},st.seen);save();applyTheme();renderHome();toast(T('ההתקדמות נטענה','Progress loaded'));$('veil').classList.remove('on')}
 async function shareText(t,title){
   if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({text:t,title});return}catch(e){if(e&&e.name==='AbortError')return}}
   try{await navigator.clipboard.writeText(t);toast(T('הועתק','Copied'))}catch(e){prompt(T('העתק:','Copy:'),t)}}
@@ -1686,8 +1694,8 @@ $('setBtn').onclick=()=>{sfx('tap');
     st.unlockAll=!st.unlockAll;save();sfx('good');toast(st.unlockAll?T('כל הרמות פתוחות','All levels unlocked'):T('הרמות נעולות שוב','Levels locked again'));$('setBtn').click()};
   $('pwOk').onclick=tryPw;$('pwIn').onkeydown=e=>{if(e.key==='Enter')tryPw();else $('pwErr').textContent=''};
   $('impB').onclick=()=>{sfx('tap');importSheet()};
-  $('impF').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t.trim());if(typeof d.stars!=='object')throw 0;delete d.unlockAll;delete d.lang;st=Object.assign({},DEF,d,{lang:st.lang});save();applyTheme();renderHome();toast(T('ההתקדמות נטענה (החליפה את הקיימת)','Progress loaded (replaced the existing one)'));$('veil').classList.remove('on')}catch(err){toast(T('קובץ לא תקין','Invalid file'))}})};
-  $('rstB').onclick=e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure=1;b.textContent=T('בטוח? לחץ שוב','Sure? Tap again');return}st={...DEF,theme:st.theme,sound:st.sound,lang:st.lang};save();renderHome();$('veil').classList.remove('on');toast(T('ההתקדמות אופסה','Progress reset'))};
+  $('impF').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{let d;try{d=readBackup(t)}catch(err){toast(T('קובץ לא תקין','Invalid file'));return}applyBackup(d)})};
+  $('rstB').onclick=e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure=1;b.textContent=T('בטוח? לחץ שוב','Sure? Tap again');return}st=Object.assign(newDef(),{theme:st.theme,sound:st.sound,lang:st.lang});save();renderHome();$('veil').classList.remove('on');toast(T('ההתקדמות אופסה','Progress reset'))};
   $('closeSet').onclick=()=>{$('veil').classList.remove('on')};
 };
 
