@@ -131,6 +131,7 @@ button.pill:active,.press:active{transform:translateY(3px);box-shadow:0 1px 0 va
 .playb:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
 .ans{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
 .ans.three{grid-template-columns:1fr}
+.one{white-space:nowrap}
 .b{border:3px solid var(--ink);border-radius:20px;padding:15px 6px;text-align:center;font-weight:600;font-size:21px;box-shadow:0 7px 0 var(--ink);color:#2B1B3D;animation:pop .4s cubic-bezier(.2,1.6,.4,1) both;transition:transform .1s}
 .b:active{transform:translateY(5px);box-shadow:0 2px 0 var(--ink)}
 .b.ok{background:var(--green)!important;animation:okBounce .6s}
@@ -413,7 +414,7 @@ const NOSIG=T('בלי סימנים','No sharps or flats');
 if(EN){document.documentElement.lang='en';document.documentElement.dir='ltr';document.title=APP}
 
 // ===== Strings =====
-const VERSION='v1.37';
+const VERSION='v1.38';
 const S={
   modes:{major:"מז'ור",minor:'מינור',harm:'מינור הרמוני',mel:'מינור מלודי'},
   levels:['קל','בינוני','קשה','קשה מאוד','מאסטר'],
@@ -549,9 +550,10 @@ function floater(el,txt){const [x,y]=centerOf(el);const d=document.createElement
 let curCat=null;
 const WARM_GAMES={iv:{id:'w_iv',name:T('מרווחים','Intervals'),sub:T('מה המרווח? מה התו?','Which interval? Which note?'),ic:'📏',col:'#FFE14D'},
  acc:{id:'w_acc',name:T('דיאז או במול?','Sharp or flat?'),sub:T('מה יש בסולם',"What's in the key"),ic:'♯',col:'#FFB86B'},
- sig:{id:'w_sig',name:T('סימני סולם','Key signatures'),sub:T('כמה סימנים? מי המקביל?','How many? Which relative?'),ic:'🔑',col:'#B9F18C'}};
+ sig:{id:'w_sig',name:T('סימני סולם','Key signatures'),sub:T('כמה סימנים? מי המקביל?','How many? Which relative?'),ic:'🔑',col:'#B9F18C'},
+ ct:{id:'w_ct',name:T('צלילי אקורד','Chord tones'),sub:T('מה הטרצה?','Which 3rd?'),ic:'🎯',col:'#8EC5FF'}};
 const CATS=[
- {id:'warm',name:T('חימום','Warm-up'),ic:'🔥',col:'#FFE14D',warm:['iv','acc','sig']},
+ {id:'warm',name:T('חימום','Warm-up'),ic:'🔥',col:'#FFE14D',warm:['iv','acc','sig','ct']},
  {id:'base',name:T('יסודות','Basics'),ic:'🧱',col:'#FFC98B',games:['chord','scale']},
  {id:'inkey',name:T('אקורדים בסולם','Chords in a key'),ic:'🏠',col:'var(--c2)',games:['deg','key','odd']},
  {id:'prog',name:T('מהלכים','Progressions'),ic:'🧭',col:'#FFB3C7',games:['fill','prog']},
@@ -570,7 +572,7 @@ function renderHome(){
   if(!inCat){
     $('games').className='catgrid home';
     $('games').innerHTML=CATS.map((c,ci)=>{let names,tot,max;
-      if(c.warm){names=c.warm.map(k=>WARM_GAMES[k].name);tot=c.warm.filter(k=>st.warmT[k]&&parseInt(st.warmT[k])>=8).length;max=3}
+      if(c.warm){names=c.warm.map(k=>WARM_GAMES[k].name);tot=c.warm.filter(k=>st.warmT[k]&&parseInt(st.warmT[k])>=8).length;max=c.warm.length}
       else{const gs=c.games.map(id=>GAMES.find(g=>g.id===id));names=gs.map(g=>g.name);tot=gs.reduce((a,g)=>a+[0,1,2,3,4].reduce((b,l)=>b+starsOf(g.id,l),0),0);max=gs.length*15}
       return `<button class="card cat2${c.warm?' solo':''}" style="background:${c.col};animation-delay:${ci*.07}s" data-c="${c.id}">${tot&&!c.warm?`<span class="stars">★ ${tot}/${max}</span>`:''}<div class="ic">${c.ic}</div><b>${c.name}</b><small>${names.join(' · ')}</small></button>`}).join('');
     document.querySelectorAll('#games .cat2').forEach(b=>b.onclick=()=>{sfx('tap');curCat=b.dataset.c;renderHome();window.scrollTo(0,0)});
@@ -612,6 +614,8 @@ const RULES={
   steps:[`בלי שעון ובלי לבבות`,`השאלות מתחילות קלות ונהיות קשות יותר`]},
  w_acc:{goal:'10 שאלות: האם התו מופיע בסולם עם דיאז או במול?',
   steps:[`בלי שעון ובלי לבבות`,`חשוב על סימני הסולם`,`השאלות מתחילות קלות ונהיות קשות יותר`]},
+ w_ct:{goal:'10 שאלות על צלילי אקורד: מה הטרצה, הקווינטה או הספטימה, ומה התפקיד של צליל באקורד.',
+  steps:[`בלי שעון ובלי לבבות`,`שים לב לכתיב: כל צליל באקורד מקבל אות משלו`,`השאלות מתחילות קלות ונהיות קשות יותר`]},
  w_sig:{goal:'10 שאלות על סימני סולם: כמה סימנים, איזה סולם, ומי המקביל.',
   steps:[`בלי שעון ובלי לבבות`,`השאלות מתחילות קלות ונהיות קשות יותר`]},
  prog:{goal:'הנוסחה כתובה מעל המשבצות. השלם את האקורדים כדי שהמהלך יגיע ליעד.',
@@ -628,6 +632,7 @@ if(EN)Object.assign(RULES,{
  chord:{goal:'You see a chord symbol. Build it – note by note.',steps:['Above each slot it says which note is missing: 1 (root), 3, 5, 7 – and in Master also the tension (9, ♭9, 13...)','You can tap a card or drag it into a slot','Tap a card – it goes into the highlighted slot','Watch the spelling: C♯ and D♭ sound the same, but only one of them is right','Inversion (C/E): the note after the slash goes in the bass – the other notes above it, in any order']},
  w_iv:{goal:'10 questions on intervals: which interval is between two notes, and which note is a given interval away.',steps:['No timer and no hearts','The questions start easy and get harder']},
  w_acc:{goal:'10 questions: does the note appear in the key with a sharp or a flat?',steps:['No timer and no hearts','Think of the key signature','The questions start easy and get harder']},
+ w_ct:{goal:'10 questions on chord tones: which note is the 3rd, 5th or 7th, and which role a note has in the chord.',steps:['No timer and no hearts','Watch the spelling: every chord note gets its own letter','The questions start easy and get harder']},
  w_sig:{goal:'10 questions on key signatures: how many sharps or flats, which key, and which is the relative.',steps:['No timer and no hearts','The questions start easy and get harder']},
  prog:{goal:'The formula is written above the slots. Fill in the chords so the progression reaches its goal.',steps:['Find the key from the goal and the formula','Tap a card – it goes into the highlighted empty slot','In a chain: each chord is the dominant (or the ii–V) of the next one','In Master: one chord is highlighted – choose its role (V7/ii, Sub V...)']},
  fill:{goal:'The row of chords of a key in order, from I to VII. Some chords are missing – the tonic too.',steps:['First choose the key, from the chords that are shown – the tonic snaps into place','Tap a card – it goes into the highlighted empty slot','Tap a chord you placed to take it back','When everything is filled – tap "Check"']}});
@@ -1462,7 +1467,7 @@ function genChord(l,used){
   const big=l===4&&Math.random()<.3,invQ=(l===3&&Math.random()<.5)||(l===4&&Math.random()<.35);
   const quals=l===3&&invQ&&Math.random()<.3?['maj','min','dim','aug']:[['maj','min'],['maj','min','dim','aug'],SEV,SEV,Object.keys(big?TENS_BIG:TENS)][l];
   let ch,tries=0;
-  while(true){tries++;const r=pick(l===0?CH_ROOTS.filter(x=>x.length===1):CH_ROOTS);const q=pick(quals);
+  while(true){tries++;const r=pick(l===0?CH_ROOTS.filter(x=>x.length===1):CH_ROOTS.filter(x=>x!=='Gb'));const q=pick(quals);
     let c=l===4?tensionChord(parseNote(r),q):chordOf(parseNote(r),q);
     if(invQ){const k=1+Math.floor(Math.random()*(c.notes.length>=4?3:2));c=invert(c,k)}
     if(used.has(c.sym)&&tries<40)continue;ch=c;if(ch.notes.every(fineNote)){used.add(ch.sym);break}}
@@ -1528,12 +1533,12 @@ const WARM_G={id:'warm',name:T('חימום','Warm-up'),ic:'🔥'};
 function startWarm(topic){
   curG=WARM_G;
   const order=Array(10).fill(topic);
-  R={g:WARM_G,l:0,q:0,correct:0,hearts:99,score:0,combo:0,used:new Set(),total:10,busy:false,timer:null,warm:true,topic,order,tok:{iv:0,acc:0,sig:0}};
+  R={g:WARM_G,l:0,q:0,correct:0,hearts:99,score:0,combo:0,used:new Set(),total:10,busy:false,timer:null,warm:true,topic,order,tok:{iv:0,acc:0,sig:0,ct:0}};
   $('hearts').style.visibility='hidden';$('score').textContent='⭐ 0';nextQ();show('play');
 }
 function genWarm(l,used){
   const tier=R.q<3?0:R.q<7?1:2,topic=R.order[R.q];
-  const q=topic==='iv'?warmIv(tier,used):topic==='acc'?warmAcc(tier,used):warmSig(tier,used);
+  const q=topic==='iv'?warmIv(tier,used):topic==='acc'?warmAcc(tier,used):topic==='ct'?warmCt(tier,used):warmSig(tier,used);
   q.topic=topic;return q;
 }
 function warmQ(id,title,hint,big,items,cid,whyH){
@@ -1599,6 +1604,59 @@ function warmSig(t,used){
   const rel=relativeOf(k);const cands=(rel.mode==='major'?ALL_MAJORS:ALL_MINORS).filter(x=>x.id!==rel.id);
   const items=shuffle([rel,...shuffle(cands).slice(0,3)]).map(x=>({id:x.id,html:keyLabel(x),raw:true}));
   return warmQ('s2'+k.id,T('מי המקביל?','Which is the relative?'),`${T('של','Of')} ${keyLabel(k)}`,'',items,rel.id,why);
+}
+// ===== v1.38: warm-up "chord tones" =====
+// every chord comes from one of the 24 keys, so its spelling follows the key signature (Ebm -> Gb, never F#)
+const MAJ_N=MAJOR_TONICS.map(t=>nName(parseNote(t))),MIN_N=MINOR_TONICS.map(t=>nName(parseNote(t)));
+const CT_ROLE=[T('שורש','Root'),T('טרצה','3rd'),T('קווינטה','5th'),T('ספטימה','7th')],CT_NUM=['1','3','5','7'];
+// shrink a title until it fits on one line
+function fitOne(el,min=18){if(!el)return;let f=parseFloat(getComputedStyle(el).fontSize)||30;let n=0;while(el.scrollWidth>el.clientWidth+1&&f>min&&n++<30){f-=1;el.style.fontSize=f+'px'}}
+function ctChords(k,t){
+  const sev=t===2,out=diatonic(k,sev,t>0);
+  if(t>0&&k.mode==='minor')out.push(chordOnScale(buildScale(k.tonic,'harm'),6,sev));
+  // a major or minor chord shows only names from the key list (F♯ not G♭, E♭m not D♯m), like a key name
+  const okName=c=>{const r=nName(c.root);if(['maj','maj7','dom7'].includes(c.q))return MAJ_N.includes(r);if(['min','m7'].includes(c.q))return MIN_N.includes(r);return true};
+  return out.map(c=>({...c,key:k})).filter(c=>c.notes.every(fineNote)&&okName(c)&&(t>0||['maj','min'].includes(c.q)));
+}
+function warmCt(t,used){
+  const keys=t===0?ALL_MAJORS.concat(ALL_MINORS).filter(k=>sigCount(k)<=3):ALL_MAJORS.concat(ALL_MINORS);
+  let ch,i,rev,tries=0;
+  while(true){tries++;const k=pick(keys);const cs=ctChords(k,t);if(!cs.length)continue;
+    ch=pick(t===2?cs.filter(c=>c.notes.length===4):cs);if(!ch)continue;
+    i=t===2?pick([1,2,3,3]):pick([1,1,2]);rev=t>0&&Math.random()<.35;
+    const id='ct'+ch.sym+i;if(!used.has(id)&&!used.has('ctc'+ch.sym)||tries>60){used.add(id);used.add('ctc'+ch.sym);break}}
+  const tone=ch.notes[i],cid=nName(tone);
+  const row=`<div class="note-row">${ch.notes.map((x,j)=>`<span class="${j===i?'g':''}">${nName(x)}</span>`).join('')}</div>`;
+  const iv=ivBetween(ch.root,tone);
+  const base=`<p>${L(ch.sym)} = <span class="tag2">${L(ch.notes.map(nName).join(' – '))}</span></p>${row}
+   <p>${CT_ROLE[i]} (${CT_NUM[i]}): ${L(cid)} – ${ivName(iv.name)} ${T('מ-','above ')}${L(nName(ch.root))}</p>
+   <p>${T('מהסולם','From')} ${keyLabel(ch.key)}: ${sigText(ch.key)}</p>`;
+  if(rev){
+    const items=CT_ROLE.map((r,j)=>({id:CT_NUM[j],html:`${r} (${CT_NUM[j]})`,raw:true}));
+    return {id:'ctr'+ch.sym+i,time:0,render(stage){
+      stage.innerHTML=`<div class="q one">${T('מה התפקיד?','Which role?')}</div><div class="hint one">${T('של','Of')} ${L(cid)} ${T('באקורד','in the chord')}</div><div class="chords"><button class="ch">${ch.sym}</button></div>`;
+      stage.querySelector('.ch').onclick=()=>hear(ch);
+      choiceBtns(stage,items,CT_NUM[i],(ok,b)=>ok?good(b):bad(b,base));
+      stage.querySelectorAll('.b').forEach(b=>b.classList.add('one'));requestAnimationFrame(()=>stage.querySelectorAll('.one').forEach(e=>fitOne(e,14)));
+    },timeout(){}};
+  }
+  // options: the enharmonic twin (spelling), the same letter a half step away (quality), another note of the chord (role)
+  const opts=new Map();const add=m=>{if(m&&fineNote(m)&&nName(m)!==cid&&!opts.has(nName(m))&&opts.size<3)opts.set(nName(m),m)};
+  enharm(tone).slice(0,1).forEach(add);
+  const flip=iv.q==='קטנה'||iv.q==='מוקטנת'?1:-1;add({l:tone.l,a:tone.a+flip});
+  add(pick(ch.notes.filter((_,j)=>j!==i)));
+  [{l:tone.l,a:tone.a-flip},...ch.notes.filter((_,j)=>j!==i),{l:(tone.l+1)%7,a:0},{l:(tone.l+6)%7,a:0},{l:(tone.l+1)%7,a:tone.a},{l:(tone.l+6)%7,a:tone.a}].forEach(add);
+  const items=shuffle([cid,...opts.keys()]).map(x=>({id:x,html:x}));
+  const title=[,T('מה הטרצה?','Find the 3rd'),T('מה הקווינטה?','Find the 5th'),T('מה הספטימה?','Find the 7th')][i];
+  return {id:'ct'+ch.sym+i,time:0,render(stage){
+    stage.innerHTML=`<div class="q one">${title}</div><div class="hint one">${T('באקורד','In the chord')}</div><div class="chords"><button class="ch">${ch.sym}</button></div>`;
+    stage.querySelector('.ch').onclick=()=>hear(ch);
+    choiceBtns(stage,items,cid,(ok,b,pid)=>{if(ok)return good(b);
+      const m=opts.get(pid);let x='';
+      if(m&&pc(m)===pc(tone))x=EN?`<p>${L(pid)} sounds the same as ${L(cid)}, but every chord note needs its own letter, so ${L(cid)}.</p>`:`<p>${L(pid)} נשמע כמו ${L(cid)}, אבל לכל צליל באקורד יש אות משלו, לכן ${L(cid)}.</p>`;
+      bad(b,base+x)});
+    requestAnimationFrame(()=>stage.querySelectorAll('.one').forEach(e=>fitOne(e)));
+  },timeout(){}};
 }
 function warmFinish(){
   stopTimer();$('prog').style.width='100%';$('hearts').style.visibility='';
