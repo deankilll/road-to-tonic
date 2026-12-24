@@ -145,14 +145,14 @@ button.pill:active,.press:active{transform:translateY(3px);box-shadow:0 1px 0 va
 .chords.oddg .ch{min-width:0;padding:30px 6px;font-size:34px}
 @media(max-width:420px){.chords{gap:8px}.ch{min-width:72px;padding:14px 10px;font-size:22px}}
 .chords.prog{align-items:center;gap:6px}
-.chords.prog .ch{min-width:0;padding:12px 10px;font-size:20px}
+.chords.prog .ch{min-width:44px;padding:12px 10px;font-size:20px}
 .chords.prog .ch.hl{background:#FFD23F;transform:scale(1.12);box-shadow:0 5px 0 var(--ink)}
 .chords .arr{font-size:22px;color:var(--mut)}
 .pslots .slotw{gap:4px}
 .rn.plab{color:var(--txt);font-size:14px;min-height:18px}
 .chords .cg{display:inline-flex;align-items:center;gap:6px}
 .chords.pmaster{gap:8px 6px;max-width:520px;margin:22px auto 0}
-.chords.pmaster .ch{min-width:0;padding:14px 12px;font-size:21px}
+.chords.pmaster .ch{min-width:44px;padding:14px 12px;font-size:21px}
 .ch:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
 .ch.sing{animation:sing .35s}
 .small-hint{font-size:13px;text-align:center;color:var(--mut);margin-top:4px}
@@ -182,7 +182,7 @@ button.pill:active,.press:active{transform:translateY(3px);box-shadow:0 1px 0 va
 .combo{position:absolute;top:-8px;left:6px;transform:rotate(-12deg);background:var(--ink);color:#FFD23F;font-family:Secular,sans-serif;font-size:22px;padding:4px 12px;border-radius:14px;border:3px solid #FFD23F;pointer-events:none;z-index:5;animation:stamp .5s cubic-bezier(.2,1.8,.4,1)}
 [data-theme=dark] .combo{background:#FFD23F;color:#2B1B3D;border-color:var(--ink)}
 @keyframes stamp{from{transform:rotate(-12deg) scale(3);opacity:0}to{transform:rotate(-12deg) scale(1);opacity:1}}
-.floater{position:fixed;font-family:Secular,sans-serif;font-size:30px;color:#2BB673;-webkit-text-stroke:1.5px var(--ink);paint-order:stroke fill;pointer-events:none;z-index:60;animation:floatUp 1s ease-out forwards}
+.floater{position:fixed;direction:ltr;font-family:Secular,sans-serif;font-size:30px;color:#2BB673;-webkit-text-stroke:1.5px var(--ink);paint-order:stroke fill;pointer-events:none;z-index:60;animation:floatUp 1s ease-out forwards}
 @keyframes floatUp{to{transform:translateY(-70px) scale(1.3);opacity:0}}
 /* sheet */
 .veil{position:fixed;inset:0;background:rgba(20,10,35,.45);z-index:40;display:none;align-items:flex-end;justify-content:center}
@@ -251,7 +251,8 @@ button.pill{min-height:44px;min-width:44px;justify-content:center}
 .chip{touch-action:none;user-select:none;-webkit-user-select:none}
 .chip.ghost{position:fixed;z-index:95;pointer-events:none;transform:translate(-50%,-60%) rotate(-4deg) scale(1.12);animation:none;box-shadow:0 10px 0 var(--ink)}
 .sl.hover{outline:4px solid #FFD23F;outline-offset:2px}
-.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#FFD23F;padding:10px 18px;border-radius:14px;font-weight:600;z-index:80;animation:pop .3s}
+.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#FFD23F;padding:10px 18px;border-radius:14px;font-weight:600;z-index:80;width:max-content;max-width:90vw;text-align:center;animation:toastIn .3s}
+@keyframes toastIn{from{opacity:0;transform:translateX(-50%) scale(.6)}to{opacity:1;transform:translateX(-50%)}}
 html[dir=ltr] .l,html[dir=ltr] .cat{text-align:left}
 html[dir=ltr] .l .st,html[dir=ltr] .cat .go{margin-right:0;margin-left:auto}
 html[dir=ltr] .rules ol{padding-right:0;padding-left:22px}
@@ -414,7 +415,7 @@ const NOSIG=T('בלי סימנים','No sharps or flats');
 if(EN){document.documentElement.lang='en';document.documentElement.dir='ltr';document.title=APP}
 
 // ===== Strings =====
-const VERSION='v1.38';
+const VERSION='v1.39';
 const S={
   modes:{major:"מז'ור",minor:'מינור',harm:'מינור הרמוני',mel:'מינור מלודי'},
   levels:['קל','בינוני','קשה','קשה מאוד','מאסטר'],
@@ -461,7 +462,9 @@ const PW_H='poy8gi';function pwHash(t){let h=7;for(const c of t)h=(h*131+c.charC
 
 // ===== Storage =====
 const newDef=()=>({xp:0,stars:{},streak:0,last:'',theme:'auto',sound:true,seen:{}}); // v1.37: a fresh object every time, so a reset really clears the stars
-let st=load();st.seen=Object.assign({},st.seen);
+let st=load();st.seen=Object.assign({},st.seen);st.stars=Object.assign({},st.stars);
+// v1.39: the calendar day before (24 hours back can skip a day when the clock changes)
+const yday=()=>{const d=new Date();d.setDate(d.getDate()-1);return d.toDateString()};
 function load(){try{return Object.assign(newDef(),JSON.parse(localStorage.getItem('harmonyQuest')||'{}'))}catch(e){return newDef()}}
 function save(){try{localStorage.setItem('harmonyQuest',JSON.stringify(st))}catch(e){}}
 function starsOf(g,l){return st.stars[g+l]||0}
@@ -474,6 +477,8 @@ const rnd=n=>Math.floor(Math.random()*n);
 const pick=a=>a[rnd(a.length)];
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 const L=s=>`<span class="ltr">${s}</span>`;
+// v1.39: in Hebrew lines ♭9, ♭VI, vii° and 5th↓ were shown reversed (9♭) – invisible left-to-right marks keep them in order
+const bd=h=>EN?h:h.replace(/(^|[^A-Za-z0-9♭♯])([♭♯](?:\d+|[IViv]+))/g,'$1\u200e$2\u200e').replace(/([IViv]°|\dth↓)/g,'$1\u200e');
 const cH=c=>`${nName(c.root)}${c.suf?`<small>${c.suf}</small>`:''}`;
 const keyLabel=k=>`${L(tonicName(k))} ${S.modes[k.mode]}`;
 const keyText=k=>`${tonicName(k)} ${S.modes[k.mode]}`;
@@ -482,7 +487,8 @@ const keyText=k=>`${tonicName(k)} ${S.modes[k.mode]}`;
   set('#s-levels .hint','Choose a level');set('#s-levels [data-go]',BACK);set('#againBtn','Again!');set('#nextLvBtn','Next level →');
   set('#s-result [data-go]','Home');set('#hwSend','📤 Send to teacher');set('#s-home .foot','Created by Dean Kilshtein');
   [['themeBtn','Display mode'],['setBtn','Settings'],['helpLv','Rules'],['quitBtn','Quit']].forEach(([i,a])=>$(i).setAttribute('aria-label',a))})();
-function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id==='s-'+id));window.scrollTo(0,0)}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id==='s-'+id));toTop()}
+function toTop(){window.scrollTo(0,0);document.body.scrollTop=0} // v1.39: the body scrolls, not the window
 function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1800)}
 
 // ===== Theme =====
@@ -560,7 +566,7 @@ const CATS=[
  {id:'modes',name:T('מודוסים','Modes'),ic:'🌀',col:'#7FE0D3',games:['mode']}];
 function renderHome(){
   $('xp').textContent='⭐ '+st.xp.toLocaleString();$('xp2').textContent=$('xp').textContent;
-  const sk=[new Date().toDateString(),new Date(Date.now()-864e5).toDateString()].includes(st.last)?st.streak:0;
+  const sk=[new Date().toDateString(),yday()].includes(st.last)?st.streak:0;
   $('streak').textContent='🔥 '+sk+(EN?(sk===1?' day':' days'):(sk===1?' יום':' ימים'));
   $('homeTag').textContent=S.greet[0];
   const inCat=CATS.find(c=>c.id===curCat);
@@ -575,7 +581,7 @@ function renderHome(){
       if(c.warm){names=c.warm.map(k=>WARM_GAMES[k].name);tot=c.warm.filter(k=>st.warmT[k]&&parseInt(st.warmT[k])>=8).length;max=c.warm.length}
       else{const gs=c.games.map(id=>GAMES.find(g=>g.id===id));names=gs.map(g=>g.name);tot=gs.reduce((a,g)=>a+[0,1,2,3,4].reduce((b,l)=>b+starsOf(g.id,l),0),0);max=gs.length*15}
       return `<button class="card cat2${c.warm?' solo':''}" style="background:${c.col};animation-delay:${ci*.07}s" data-c="${c.id}">${tot&&!c.warm?`<span class="stars">★ ${tot}/${max}</span>`:''}<div class="ic">${c.ic}</div><b>${c.name}</b><small>${names.join(' · ')}</small></button>`}).join('');
-    document.querySelectorAll('#games .cat2').forEach(b=>b.onclick=()=>{sfx('tap');curCat=b.dataset.c;renderHome();window.scrollTo(0,0)});
+    document.querySelectorAll('#games .cat2').forEach(b=>b.onclick=()=>{sfx('tap');curCat=b.dataset.c;renderHome();toTop()});
     hwBar();$('ver').textContent=VERSION;return;
   }
   $('hwBar').hidden=true;
@@ -583,7 +589,7 @@ function renderHome(){
   const head=`<div class="cathead" style="grid-column:1/-1"><button class="pill" id="catBack">${BACK}</button><h2>${inCat.ic} ${inCat.name}</h2></div>`;
   if(inCat.warm){
     $('games').innerHTML=head+inCat.warm.map(k=>{const w=WARM_GAMES[k];return `<button class="card" style="background:${w.col}" data-w="${k}">${st.warmT[k]?`<span class="stars">${st.warmT[k]}</span>`:''}<div class="ic">${w.ic}</div><b>${w.name}</b><small>${w.sub}</small></button>`}).join('');
-    $('catBack').onclick=()=>{sfx('tap');curCat=null;renderHome()};
+    $('catBack').onclick=()=>{sfx('tap');curCat=null;renderHome();toTop()};
     document.querySelectorAll('#games [data-w]').forEach(b=>b.onclick=()=>{sfx('tap');const k=b.dataset.w,w=WARM_GAMES[k];
       if(!st.seen[w.id]){st.seen[w.id]=1;save();showRules({id:w.id,name:w.name,ic:w.ic},()=>startWarm(k))}else startWarm(k)});
     $('ver').textContent=VERSION;return;
@@ -592,7 +598,7 @@ function renderHome(){
     const tot=[0,1,2,3,4].reduce((a,l)=>a+starsOf(g.id,l),0);
     return `<button class="card${g.soon?' soon':''}" style="background:${g.col}" data-g="${g.id}">
     ${!g.soon&&tot?`<span class="stars">★ ${tot}/15</span>`:''}<div class="ic">${g.ic}</div><b>${g.name}</b><small>${g.sub}</small></button>`}).join('');
-  $('catBack').onclick=()=>{sfx('tap');curCat=null;renderHome()};
+  $('catBack').onclick=()=>{sfx('tap');curCat=null;renderHome();toTop()};
   document.querySelectorAll('#games .card').forEach(c=>c.onclick=()=>{const g=GAMES.find(x=>x.id===c.dataset.g);if(g.soon){sfx('bad');c.animate([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:300});toast(T('בקרוב!','Coming soon!'));return}sfx('tap');openLevels(g)});
   $('ver').textContent=VERSION;
 }
@@ -639,12 +645,12 @@ if(EN)Object.assign(RULES,{
 function showRules(g,onClose){
   const r=RULES[g.id];
   $('sheet').innerHTML=`<h3>${g.ic} ${g.name}</h3><div class="rules">
-   <div class="goal">${r.goal}</div>
-   <ol>${r.steps.map(s=>`<li>${s}</li>`).join('')}</ol>
+   <div class="goal">${bd(r.goal)}</div>
+   <ol>${r.steps.map(s=>`<li>${bd(s)}</li>`).join('')}</ol>
    ${g.lv?`<div class="gen"><div><b style="color:var(--red)">❤❤❤</b>${T('טעות מורידה לב','A mistake costs a heart')}</div><div><b>🔥</b>${T('3 ברצף = קומבו ובונוס','3 in a row = combo & bonus')}</div>
    <div><b>⭐</b>${T('כוכבים לפי אחוז ההצלחה','Stars by success rate')}</div><div><b>💡</b>${T('טעית? יופיע הסבר','Wrong? You get an explanation')}</div></div>`:''}
    ${g.lv?`<h4>${T('הדרגות','Levels')}</h4>
-   <table>${S.levels.map((n,l)=>`<tr><td>${n}</td><td>${g.lv[l]}</td></tr>`).join('')}</table>`:''}
+   <table>${S.levels.map((n,l)=>`<tr><td>${n}</td><td>${bd(g.lv[l])}</td></tr>`).join('')}</table>`:''}
   </div>${onClose?`<div class="row-btns" style="margin-top:22px"><button class="bigbtn ghost" id="rulesBack">${BACK}</button><button class="bigbtn" id="rulesOk">${T('יאללה, מתחילים!',"Let's go!")}</button></div>`:`<button class="bigbtn" id="rulesOk">${T('הבנתי','Got it')}</button>`}`;
   $('veil').classList.add('on');
   $('rulesOk').onclick=()=>{sfx('tap');$('veil').classList.remove('on');if(onClose)onClose()};
@@ -652,10 +658,10 @@ function showRules(g,onClose){
 }
 $('helpLv').onclick=()=>{sfx('tap');showRules(curG)};
 function openLevels(g){
-  if(!st.seen[g.id]){st.seen[g.id]=1;save();setTimeout(()=>showRules(g),350)}
+  if(!st.seen[g.id])setTimeout(()=>{if(curG!==g||st.seen[g.id]||!$('s-levels').classList.contains('on')||$('veil').classList.contains('on'))return;st.seen[g.id]=1;save();showRules(g)},350); // v1.39: only if still on this screen
   curG=g;$('lvIcon').textContent=g.ic;$('lvIcon').style.background=g.col;$('lvTitle').textContent=g.name;
   $('levels').innerHTML=S.levels.map((n,l)=>{const u=unlocked(g.id,l),s=starsOf(g.id,l);
-    return `<button class="l${u?'':' locked'}" style="background:${LVCOL[l]};animation:pop .4s ${l*.08}s both" data-l="${l}"><div class="num">${l+1}</div><div><b>${n}</b><small>${g.lv[l]}</small></div><span class="st">${u?'★'.repeat(s)+'☆'.repeat(3-s):'🔒'}</span></button>`}).join('');
+    return `<button class="l${u?'':' locked'}" style="background:${LVCOL[l]};animation:pop .4s ${l*.08}s both" data-l="${l}"><div class="num">${l+1}</div><div><b>${n}</b><small>${bd(g.lv[l])}</small></div><span class="st">${u?'★'.repeat(s)+'☆'.repeat(3-s):'🔒'}</span></button>`}).join('');
   document.querySelectorAll('#levels .l').forEach(b=>b.onclick=()=>{const l=+b.dataset.l;if(!unlocked(g.id,l)){sfx('bad');toast(T('צריך 2 כוכבים בדרגה הקודמת','You need 2 stars on the previous level'));return}sfx('tap');startGame(g,l)});
   show('levels');
 }
@@ -678,7 +684,11 @@ function markUsed(used,k){used.add(k.id);used.last=k.id}
 function pickFresh(pool,used){const t=pick(freshOf(pool,used));markUsed(used,t);return t}
 // ===== Game engine =====
 let R=null; // round state
+// v1.39: a delayed step runs only if its round is still being played
+function later(fn,ms){const r=R;setTimeout(()=>{if(R===r&&!r.dead)fn()},ms)}
+function endRound(){if(R){stopTimer();R.dead=true}}
 function startGame(g,l){
+  endRound();
   curG=g;curL=l;$('hearts').style.visibility='';
   R={g,l,q:0,correct:0,hearts:3,score:0,combo:0,used:new Set(),total:ROUND,busy:false,timer:null};
   renderHearts();$('score').textContent='⭐ 0';nextQ();show('play');
@@ -710,23 +720,23 @@ function good(el,pts=10){
   $('score').textContent='⭐ '+R.score;
   sfx('ok');const [x,y]=centerOf(el);burst(x,y,R.combo>=3?60:35);floater(el,'+'+(pts+bonus));
   if(R.combo>=3){setTimeout(()=>sfx('combo'),150);const c=document.createElement('div');c.className='combo';c.textContent=`${T('קומבו','Combo')} x${R.combo}!`;$('stage').appendChild(c)}
-  R.q++;setTimeout(nextQ,1100);
+  R.q++;later(nextQ,1100);
 }
 // wrong answer -> lose heart and explain
 function bad(el,whyHtml,proof){
   stopTimer();R.combo=0;
   if(!R.mistake){R.mistake=true;R.hearts--;renderHearts(R.hearts)}
   sfx('bad');if(navigator.vibrate)navigator.vibrate(120);
-  setTimeout(()=>explain(whyHtml,proof),550);
+  later(()=>explain(whyHtml,proof),550);
 }
 function explain(html,proof){
   R.paused=true;
-  $('sheet').innerHTML=`<h3>${EN?pick(['Oops!','No worries!','Almost!'])+" Here's why":pick(['אופס!','לא נורא!','כמעט!'])+' הנה למה'}</h3><div class="why">${html}</div>
+  $('sheet').innerHTML=`<h3>${EN?pick(['Oops!','No worries!','Almost!'])+" Here's why":pick(['אופס!','לא נורא!','כמעט!'])+' הנה למה'}</h3><div class="why">${bd(html)}</div>
   <button class="bigbtn" id="gotIt">${T('הבנתי, הלאה ←','Got it, next →')}</button>`;
   $('veil').classList.add('on');
   $('gotIt').onclick=()=>{sfx('tap');$('veil').classList.remove('on');R.paused=false;if(R.after){const f=R.after;R.after=null;f()}else{R.q++;nextQ()}};
 }
-$('quitBtn').onclick=()=>{stopTimer();sfx('tap');if(R&&R.warm){$('hearts').style.visibility='';renderHome();show('home')}else openLevels(curG)};
+$('quitBtn').onclick=()=>{endRound();sfx('tap');if(R&&R.warm){$('hearts').style.visibility='';renderHome();show('home')}else openLevels(curG)};
 
 function finish(){
   stopTimer();$('prog').style.width='100%';
@@ -736,17 +746,17 @@ function finish(){
   const wasLocked=R.l<MAXL&&!reallyUnlocked(R.g.id,R.l+1);
   if(stars>prev)st.stars[key]=stars;
   // streak
-  const today=new Date().toDateString(),y=new Date(Date.now()-864e5).toDateString();
+  const today=new Date().toDateString(),y=yday();
   if(st.last!==today){st.streak=st.last===y?st.streak+1:1;st.last=today}
   save();
   $('resMsg').textContent=out?S.over:[S.win0,S.win1,S.win2,S.win3][stars];
   $('resScore').innerHTML=`${R.correct}/${R.total} ${T('נכונות','correct')} · ⭐ ${R.score}`;
   const sp=$('resStars').children;[...sp].forEach(s=>s.className='');
-  show('result');
-  for(let i=0;i<stars;i++)setTimeout(()=>{sp[i].className='on';sfx('star');const [x,y]=centerOf(sp[i]);burst(x,y,25)},400+i*350);
+  show('result');const onRes=()=>$('s-result').classList.contains('on');
+  for(let i=0;i<stars;i++)setTimeout(()=>{if(!onRes())return;sp[i].className='on';sfx('star');const [x,y]=centerOf(sp[i]);burst(x,y,25)},400+i*350);
   const nowOpen=R.l<MAXL&&wasLocked&&reallyUnlocked(R.g.id,R.l+1);
   $('resUnlock').innerHTML=nowOpen?`<div class="unlock">🔓 ${T('נפתחה דרגה','Level unlocked')}: ${S.levels[R.l+1]}!</div>`:'';
-  if(stars>=2)setTimeout(()=>{sfx('win');rain(stars===3?220:120)},400+stars*350);else setTimeout(()=>sfx(out?'lose':'star'),500);
+  if(stars>=2)setTimeout(()=>{if(!onRes())return;sfx('win');rain(stars===3?220:120)},400+stars*350);else setTimeout(()=>{if(onRes())sfx(out?'lose':'star')},500);
   $('resStars').style.display='';
   $('nextLvBtn').style.display=R.l<MAXL&&unlocked(R.g.id,R.l+1)?'':'none';
   const isHw=st.hw&&st.hw.g===R.g.id&&st.hw.l===R.l;
@@ -907,6 +917,9 @@ function genFill(l,used){
   // no decoys for the tonic (the key is already chosen) and none on the tonic's letter
   let wrong=[];missing.filter(d=>d!==0).forEach(d=>wrong=wrong.concat(wrongChords(set[d],seventh,syms)));
   wrong=wrong.filter(c=>c.root.l!==set[0].root.l);
+  // v1.39: decoys follow the key signature too – no flats in a sharp key, no E♯ / C♭ roots that are not in the key
+  const tsc=keyScale(target),tsg=Math.sign(tsc.find(n=>n.a)?.a||0);
+  wrong=wrong.filter(c=>{const a=Math.sign(c.root.a);return (!a||!tsg||a===tsg)&&(okRoot(c.root)||scaleHas(tsc,c.root))});
   wrong=shuffle([...new Map(wrong.map(c=>[c.sym,c])).values()]).slice(0,[2,2,2,3,3][l]);
   const toFill=missing.filter(d=>d!==0); // the tonic snaps in once the key is chosen
   const chips=shuffle(toFill.map(d=>({...set[d],ok:d})).concat(wrong));
@@ -932,7 +945,7 @@ function genFill(l,used){
     $('hand').innerHTML=phase==='row'?chips.map((c,i)=>`<button class="chip${Object.values(fill).includes(c)?' used':''}" data-i="${i}" style="animation-delay:${i*.05}s">${c.sym}</button>`).join(''):'';
     st_.querySelectorAll('.sl').forEach(b=>b.onclick=()=>{const d=+b.dataset.d;if(phase!=='row'){hear(set[d]);return}
       if(!toFill.includes(d)){hear(set[d]);return}
-      sfx('tap');if(fill[d]){delete fill[d];sel=toFill.find(x=>!fill[x])}else sel=d;draw()});
+      if(R.busy)return;sfx('tap');if(fill[d]){delete fill[d];sel=toFill.find(x=>!fill[x])}else sel=d;draw()});
     const put=(c,slot)=>{if(slot==null)return;fill[slot]=c;lastD=slot;sel=toFill.find(x=>!fill[x]);draw();lastD=null};
     $('hand').querySelectorAll('.chip').forEach(b=>{const c=chips[+b.dataset.i];bindChip(b,
       ()=>{playChord(c);put(c,sel!=null?sel:toFill.find(x=>!fill[x]))},
@@ -945,8 +958,8 @@ function genFill(l,used){
     if(R.busy)return;
     const wrongD=toFill.filter(d=>fill[d].sym!==set[d].sym);
     if(!wrongD.length){
-      stopTimer();sfx('ok');toFill.forEach(d=>{const b=document.querySelector(`.sl[data-d="${d}"]`);b.classList.add('okc');const [x,y]=centerOf(b);burst(x,y,18)});
-      setTimeout(()=>{if(!R.mistake)good($('chk'));else{R.q++;nextQ()}},700);
+      R.busy=true;stopTimer();sfx('ok');toFill.forEach(d=>{const b=document.querySelector(`.sl[data-d="${d}"]`);b.classList.add('okc');const [x,y]=centerOf(b);burst(x,y,18)});
+      later(()=>{if(!R.mistake)good($('chk'));else{R.q++;nextQ()}},700);
     } else {
       R.busy=true;wrongD.forEach(d=>document.querySelector(`.sl[data-d="${d}"]`).classList.add('badc'));
       R.after=null;
@@ -972,8 +985,8 @@ function genFill(l,used){
     const holder=$('g3b');holder.innerHTML='';
     answerButtons(holder,kopts,target.id,(ok,k,b)=>{
       const toRow=()=>{R.busy=false;phase='row';sel=toFill[0];fill[0]=set[0];snapNow=true;$('stage').querySelector('.hint').textContent=T('עכשיו – השלם את האקורדים','Now – fill in the chords');draw();snapNow=false;
-        const t=document.querySelector('.sl[data-d="0"]');if(t){setTimeout(()=>{const [x,y]=centerOf(t);burst(x,y,22);sfx('tap');playChord(set[0])},380)}};
-      if(ok){sfx('ok');const [x,y]=centerOf(b);burst(x,y,25);setTimeout(toRow,800)}
+        const t=document.querySelector('.sl[data-d="0"]');if(t){later(()=>{const [x,y]=centerOf(t);burst(x,y,22);sfx('tap');playChord(set[0])},380)}};
+      if(ok){sfx('ok');const [x,y]=centerOf(b);burst(x,y,25);later(toRow,800)}
       else{R.after=toRow;bad(b,keyWhy(k))}
     });
   }
@@ -1021,10 +1034,11 @@ function genOdd(l,used){
      if(tries<3000&&(ts.includes(-os)&&os!==0||os!==0&&!ts.includes(os)))continue;}
     chs=three.map(d=>({...set[d],deg:d}));oddI=rnd(4);chs.splice(oddI,0,{...odd,deg:-1});
     if(!showKey){
-      const all=ALL_MAJORS.concat(ALL_MINORS);
+      // v1.39: harmonic and melodic minor count too, so no second answer is possible
+      const all=ALL_MAJORS.concat(ALL_MINORS,...['harm','mel'].map(m=>ALL_MINORS.map(k=>mkKey(k.tonic,m))));
       const fits=i=>all.some(k=>{const s=diatonic(k,seventh,false).map(c=>c.sym);return chs.every((c,j)=>j===i||s.includes(c.sym))});
       const ok=[0,1,2,3].filter(fits);
-      if(!(ok.length===1&&ok[0]===oddI)&&tries<400)continue;
+      if(!(ok.length===1&&ok[0]===oddI)&&tries<2000)continue;
     }
     break;
   }
@@ -1091,8 +1105,9 @@ function genDeg(l,used){
     const roots=shuffle([0,1,2,3,4,5,6].filter(x=>x!==d)).map(x=>set[x].root);
     const variant=[-1,1].map(s=>({l:ch.root.l,a:ch.root.a+s})).filter(r=>Math.abs(r.a)<=1&&(r.a===0||Math.sign(r.a)===sg));
     const mk=r=>chordOf(r,ch.q);
-    let pool=shuffle(variant).slice(0,1).map(mk).concat(roots.map(mk));
-    pool=[...new Map(pool.filter(c=>c.sym!==ch.sym&&okRoot(c.root)&&!c.notes.some(n=>Math.abs(n.a)>1)).map(c=>[c.sym,c])).values()];
+    const extra=shuffle([0,1,2,3,4,5,6].filter(x=>x!==ch.root.l)).flatMap(x=>[{l:x,a:0},{l:x,a:sg}]);
+    let pool=shuffle(variant).slice(0,1).map(mk).concat(roots.map(mk),extra.map(mk));
+    pool=[...new Map(pool.filter(c=>pc(c.root)!==pc(ch.root)&&okRoot(c.root)&&!c.notes.some(n=>Math.abs(n.a)>1)).map(c=>[c.sym,c])).values()];
     items=shuffle([ch,...pool.slice(0,3)]).map(c=>({id:c.sym,html:c.sym}));
   }
   const cid=rev?ch.sym:roman(d,ch);
@@ -1149,7 +1164,7 @@ function modeAll(){if(MODE_ALL)return MODE_ALL;MODE_ALL=[];
     ['HM5','MM5'].forEach(ty=>{const d=buildScale(mt,ty==='HM5'?'harm':'mel')[4];MODE_ALL.push({id:nName(d)+':'+ty,t:d,type:ty,parent:mt})})});
   return MODE_ALL}
 const scaleOf=(t,ty)=>buildScale(t,ty);
-const tyLabel=(t,ty)=>`${L(nName(t))} ${SC[ty].n}`;
+const tyLabel=(t,ty)=>/^[A-Z]/.test(SC[ty].n)?L(`${nName(t)} ${SC[ty].n}`):`${L(nName(t))} ${SC[ty].n}`;
 function nearTypes(t,ty,allowed,n){
   const me=scaleOf(t,ty).map(pc);
   const c=allowed.filter(x=>x!==ty).map(x=>({x,d:scaleOf(t,x).map(pc).filter((v,i)=>v!==me[i]).length})).sort((a,b)=>a.d-b.d);
@@ -1184,7 +1199,7 @@ function genMode(l,used){
   const q=pickFresh(pool,used);
   const notes=scaleOf(q.t,q.type);
   const others=withPartner(q.type,nearTypes(q.t,q.type,allowed,l===0?2:3),allowed);
-  const items=shuffle([q.type,...others]).map(ty=>({id:ty,html:tyLabel(q.t,ty)}));
+  const items=shuffle([q.type,...others]).map(ty=>({id:ty,html:tyLabel(q.t,ty),raw:true}));
   return {id:q.id,time:0,
    render(stage){
     stage.innerHTML=`<div class="q">${T('איזה סולם?','Which scale?')}</div><div class="hint">${T('התו האדום הוא הטוניקה','The red note is the tonic')}</div>
@@ -1196,7 +1211,7 @@ function genMode(l,used){
   };
 }
 // Master: chord -> scale, following the book's chord-scale tables
-function genChordScale(used){
+function genChordScale(used,tries=0){
   const ALLT=CH_TYPES.concat(['HM','MM','HM5','MM5']);
   const kinds=['dia','dia','iiVI','v7ii','v7v','v7iv','minH','minM'];
   let kind=pick(kinds),key,prog,hi,ty,why;
@@ -1222,9 +1237,9 @@ function genChordScale(used){
     else {const c=chordOf(sc[0],'dom7');prog=[D(0),c,D(3)];hi=1;ty='m4';
       why=EN?`<p>${L(c.sym)} is V7/IV – the dominant of ${L(set[3].sym)}. Play Mixolydian over it.</p>`:`<p>${L(c.sym)} הוא V7/IV – הדומיננטה של ${L(set[3].sym)}. מנגנים עליו מיקסולידי.</p>`}
   }
-  const t=prog[hi].root;const id=key.id+kind+hi;used.add(id);
+  const t=prog[hi].root;const id=key.id+kind+hi;if(used.has(id)&&tries<30)return genChordScale(used,tries+1);used.add(id);
   const others=withPartner(ty,nearTypes(t,ty,ALLT,3),ALLT);
-  const items=shuffle([ty,...others]).map(x=>({id:x,html:tyLabel(t,x)}));
+  const items=shuffle([ty,...others]).map(x=>({id:x,html:tyLabel(t,x),raw:true}));
   return {id,time:20,
    render(stage){
     stage.innerHTML=`<div class="q">${T('איזה סולם?','Which scale?')}</div><div class="hint">${T('על האקורד המסומן','For the highlighted chord')}</div>
@@ -1268,9 +1283,9 @@ function genProg(l,used){
     why=seq.map((c,i)=>`${labels[i]} = ${c.sym}`);
   } else {
     // chains
-    let tries=0;
+    let tries=0;const fk=freshOf(ALL_MAJORS.concat(ALL_MINORS),used);
     while(true){tries++;
-      key=pick(ALL_MAJORS.concat(ALL_MINORS));const T=diatonic(key,false,false)[0];
+      key=pick(fk);const T=diatonic(key,false,false)[0];
       if(Math.random()<.5){ // dominant chain: V/V/V – V/V – V – I
         const v=upFifth(T.root),vv=upFifth(v),vvv=upFifth(vv);
         if(![v,vv,vvv].every(okRoot)&&tries<200)continue;
@@ -1399,9 +1414,11 @@ function genProgMaster(used){
   const ALLR=['V7 – נפתר לטוניקה','V7 – קדנצה מטעה','דומיננטה מורחבת','V7/ii','V7/iii','V7/IV','V7/V','V7/vi','Sub V של I','Sub V של ii','Sub V של iii','Sub V של IV','Sub V של V','Sub V של vi'];
   const tgt=role.includes('/')||role.includes(' של ')?role.split(/\/| של /).pop():null;
   let near=ALLR.filter(r=>r!==role&&tgt&&r.split(/\/| של /).pop()===tgt);
-  if(role==='דומיננטה מורחבת')near=ALLR.filter(r=>r.startsWith('V7/'));
+  // v1.39: D7 → G7 in C is also V7/V, so the V7/x of the next chord's degree is never offered next to 'extended'
+  const ext=role==='דומיננטה מורחבת',nr=pc(seq[hi+1].root),twinR=ext?'V7/'+roman(set.findIndex(x=>pc(x.root)===nr),set.find(x=>pc(x.root)===nr)||set[0]):null;
+  if(ext)near=ALLR.filter(r=>r.startsWith('V7/')&&r!==twinR);
   if(role.startsWith('V7 –'))near=['V7 – נפתר לטוניקה','V7 – קדנצה מטעה','Sub V של I'].filter(r=>r!==role);
-  const rest=shuffle(ALLR.filter(r=>r!==role&&!near.includes(r)));
+  const rest=shuffle(ALLR.filter(r=>r!==role&&r!==twinR&&!near.includes(r)));
   const opts=shuffle([role,...shuffle(near).slice(0,2),...rest].slice(0,4));
   const items=opts.map(r=>({id:'r'+ALLR.indexOf(r),html:roleHTML(r),raw:true}));
   return {id:key.id+role,time:20,
@@ -1486,7 +1503,7 @@ function genChord(l,used){
   return {id:ch.sym,time:l===4?35:0,
    render(stage){
     stage.innerHTML=`<div class="q">${T('בנה את האקורד','Build the chord')}</div><div class="chords"><button class="ch">${ch.sym}</button></div>
-    <div class="slots pslots" id="slots" style="max-width:340px;margin-left:auto;margin-right:auto"></div><div class="hand" id="hand"></div><div id="g3b"></div>`;
+    <div class="slots pslots" id="slots" style="max-width:350px;margin-left:auto;margin-right:auto"></div><div class="hand" id="hand"></div><div id="g3b"></div>`;
     stage.querySelector('.ch').onclick=()=>hear(ch);
     draw();
    },
@@ -1531,6 +1548,7 @@ function hear(ch,t0=0){FORCE=true;playChord(ch,t0);FORCE=false}
 // ===== Warm-up: a basics check =====
 const WARM_G={id:'warm',name:T('חימום','Warm-up'),ic:'🔥'};
 function startWarm(topic){
+  endRound();
   curG=WARM_G;
   const order=Array(10).fill(topic);
   R={g:WARM_G,l:0,q:0,correct:0,hearts:99,score:0,combo:0,used:new Set(),total:10,busy:false,timer:null,warm:true,topic,order,tok:{iv:0,acc:0,sig:0,ct:0}};
@@ -1558,7 +1576,7 @@ function warmIv(t,used){
     if(!fineNote(hi)||(used.has(nName(lo)+n+q)&&tries<30))continue;used.add(nName(lo)+n+q);iv={n,q,hi};break}
   const build=t===1||(t===2&&Math.random()<.5);
   const name=`${IV_NUM[iv.n]} ${iv.q}`;
-  const why=`<p>${L(nName(lo))} → ${L(nName(iv.hi))} = <span class="tag2">${ivWithSym(name)}</span></p><p>${EN?`${iv.n} letters (${L(Array.from({length:iv.n},(_,k)=>LET[(lo.l+k)%7]).join(' '))}) and ${((pc(iv.hi)-pc(lo))%12+12)%12||12} half steps.`:`${iv.n} אותיות (${L(Array.from({length:iv.n},(_,k)=>LET[(lo.l+k)%7]).join(' '))}) ו-${((pc(iv.hi)-pc(lo))%12+12)%12||12} חצאי טונים.`}</p>`;
+  const why=`<p>${L(nName(lo)+' → '+nName(iv.hi))} = <span class="tag2">${ivWithSym(name)}</span></p><p>${EN?`${iv.n} letters (${L(Array.from({length:iv.n},(_,k)=>LET[(lo.l+k)%7]).join(' '))}) and ${((pc(iv.hi)-pc(lo))%12+12)%12||12} half steps.`:`${iv.n} אותיות (${L(Array.from({length:iv.n},(_,k)=>LET[(lo.l+k)%7]).join(' '))}) ו-${((pc(iv.hi)-pc(lo))%12+12)%12||12} חצאי טונים.`}</p>`;
   if(!build){
     const names=new Set([name]);const alt=[];
     (PERF.includes(iv.n)?['מוקטנת','זכה','מוגדלת']:['קטנה','גדולה','מוגדלת']).forEach(q=>alt.push(`${IV_NUM[iv.n]} ${q}`));
@@ -1575,7 +1593,7 @@ function warmAcc(t,used){
   let k,sc,n,tries=0;
   // never ask about the tonic letter (too obvious); mix "yes" and "no" answers
   while(true){tries++;k=pick(keys);sc=keyScale(k);const d_=Math.sign(sc.find(x=>x.a)?.a||1);
-    const cand=sc.filter(x=>x.l!==k.tonic.l&&(x.a!==0||fineNote({l:x.l,a:d_})));
+    const cand=sc.filter(x=>x.l!==sc[0].l&&(x.a!==0||fineNote({l:x.l,a:d_})));
     const yes=cand.filter(x=>x.a!==0),no=cand.filter(x=>x.a===0);
     n=pick(Math.random()<.5&&yes.length?yes:no.length?no:yes);
     if(!used.has('acc'+k.id+n.l)&&!used.has('acck'+k.id)||tries>60){used.add('acc'+k.id+n.l);used.add('acck'+k.id);break}}
@@ -1601,7 +1619,7 @@ function warmSig(t,used){
   if(type===1){const c=cnt(k);const others=shuffle(ALL_MAJORS.filter(x=>x.id!==k.id).sort((a,b)=>Math.abs(sigCount(a)-sigCount(b)))).slice(0,3);
     const items=shuffle([k,...others]).map(x=>({id:x.id,html:keyLabel(x),raw:true}));
     return warmQ('s1'+k.id,T("איזה מז'ור?",'Which major?'),c===NOSIG?c:T(`עם ${c}`,`With ${c}`),'',items,k.id,why)}
-  const rel=relativeOf(k);const cands=(rel.mode==='major'?ALL_MAJORS:ALL_MINORS).filter(x=>x.id!==rel.id);
+  const rel=relativeOf(k);const cands=(rel.mode==='major'?ALL_MAJORS:ALL_MINORS).filter(x=>x.id!==rel.id&&pc(parseNote(x.tonic))!==pc(parseNote(rel.tonic))); // v1.39: F♯ is never offered next to G♭ (both would be right)
   const items=shuffle([rel,...shuffle(cands).slice(0,3)]).map(x=>({id:x.id,html:keyLabel(x),raw:true}));
   return warmQ('s2'+k.id,T('מי המקביל?','Which is the relative?'),`${T('של','Of')} ${keyLabel(k)}`,'',items,rel.id,why);
 }
@@ -1660,21 +1678,21 @@ function warmCt(t,used){
 }
 function warmFinish(){
   stopTimer();$('prog').style.width='100%';$('hearts').style.visibility='';
-  st.warmT=st.warmT||{};if(!st.warmT[R.topic]||R.correct>=parseInt(st.warmT[R.topic]))st.warmT[R.topic]=`${R.correct}/10`;const today=new Date().toDateString(),y=new Date(Date.now()-864e5).toDateString();
+  st.warmT=st.warmT||{};if(!st.warmT[R.topic]||R.correct>=parseInt(st.warmT[R.topic]))st.warmT[R.topic]=`${R.correct}/10`;const today=new Date().toDateString(),y=yday();
   if(st.last!==today){st.streak=st.last===y?st.streak+1:1;st.last=today}save();
   $('resMsg').textContent=R.correct>=9?T('בסיס חזק!','Solid basics!'):R.correct>=7?T('יפה מאוד!','Very nice!'):T('יש על מה לעבוד','Room to improve');
   $('resStars').style.display='none';
   $('resScore').innerHTML=`${WARM_GAMES[R.topic].ic} ${WARM_GAMES[R.topic].name}: ${R.correct}/10 ${T('נכונות','correct')}`+(R.correct<7?`<p style="margin-top:12px;font-size:17px">${T('כדאי לשחק עוד סיבוב לפני שממשיכים','Worth another round before moving on')}</p>`:'');
   $('resUnlock').innerHTML='';$('nextLvBtn').style.display='none';$('hwSend').style.display='none';
-  show('result');if(R.correct>=7)setTimeout(()=>{sfx('win');rain(R.correct>=9?200:100)},300);
+  show('result');if(R.correct>=7)setTimeout(()=>{if(!$('s-result').classList.contains('on'))return;sfx('win');rain(R.correct>=9?200:100)},300);
 }
 
 // ===== v1.34: backup code, homework links =====
 const b64e=t=>btoa(unescape(encodeURIComponent(t))),b64d=t=>decodeURIComponent(escape(atob(t)));
 function backupCode(){const d=Object.assign({},st);delete d.unlockAll;delete d.hw;return 'HQ1-'+b64e(JSON.stringify(d))}
-function readBackup(t){t=(t||'').trim().replace(/\s+/g,'');let d;
-  if(/^HQ1-/.test(t))d=JSON.parse(b64d(t.slice(4)));else d=JSON.parse(t);
-  if(!d||typeof d.stars!=='object')throw 0;delete d.unlockAll;delete d.hw;delete d.lang;return d}
+function readBackup(t){t=(t||'').trim();let d;
+  if(/^HQ1-/.test(t))d=JSON.parse(b64d(t.slice(4).replace(/\s+/g,'')));else d=JSON.parse(t);
+  if(!d||!d.stars||typeof d.stars!=='object')throw 0;delete d.unlockAll;delete d.hw;delete d.lang;return d}
 function applyBackup(d){st=Object.assign(newDef(),d,{theme:st.theme,sound:st.sound,lang:st.lang});st.seen=Object.assign({},st.seen);save();applyTheme();renderHome();toast(T('ההתקדמות נטענה','Progress loaded'));$('veil').classList.remove('on')}
 async function shareText(t,title){
   if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({text:t,title});return}catch(e){if(e&&e.name==='AbortError')return}}
@@ -1690,7 +1708,8 @@ function importSheet(){
   $('sheet').innerHTML=`<h3>${T('ייבוא התקדמות','Import progress')}</h3><textarea class="codebox" id="impT" placeholder="${T('הדבק כאן את קוד הגיבוי','Paste your backup code here')}"></textarea>
   <p style="text-align:center;color:var(--mut);font-size:15px;margin:8px 0 0">${T('ההתקדמות במכשיר הזה תוחלף','Progress on this device will be replaced')}</p>
   <div class="row-btns" style="margin-top:16px"><button class="bigbtn" id="impGo">${T('טען','Load')}</button><button class="bigbtn alt" id="impFile">${T('מקובץ','From file')}</button></div>
-  <button class="bigbtn ghost" id="impBack">${BACK}</button>`;
+  <button class="bigbtn ghost" id="impBack">${BACK}</button><input type="file" id="impF" accept=".json,.txt,application/json,text/plain" hidden>`;
+  $('impF').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{let d;try{d=readBackup(t)}catch(err){toast(T('קובץ לא תקין','Invalid file'));return}applyBackup(d)})};
   $('impGo').onclick=()=>{try{applyBackup(readBackup($('impT').value))}catch(e){sfx('bad');toast(T('הקוד לא תקין','Invalid code'))}};
   $('impFile').onclick=()=>$('impF').click();
   $('impBack').onclick=()=>$('setBtn').click();}
@@ -1703,7 +1722,7 @@ function hwMaker(){
   <p id="hwDesc" style="text-align:center;color:var(--mut);font-size:15px;margin:10px 0 0"></p>
   <div class="row-btns" style="margin-top:16px"><button class="bigbtn" id="hwShare">${T('שלח לתלמיד','Send to student')}</button></div>
   <button class="bigbtn ghost" id="hwBack">${BACK}</button>`;
-  const upd=()=>{const g=GAMES.find(x=>x.id===$('hwG').value);$('hwDesc').textContent=g.lv[+$('hwL').value]};upd();
+  const upd=()=>{const g=GAMES.find(x=>x.id===$('hwG').value);$('hwDesc').textContent=bd(g.lv[+$('hwL').value])};upd();
   $('hwG').onchange=upd;$('hwL').onchange=upd;
   $('hwShare').onclick=()=>{const g=GAMES.find(x=>x.id===$('hwG').value),l=+$('hwL').value;
     shareText(EN?`Homework in Road to the Tonic: ${g.name} (level ${l+1} · ${S.levels[l]})\n${hwLink(g.id,l)}`:`שיעורי בית בהדרך אל הטוניקה: ${g.name} (דרגה ${l+1} · ${S.levels[l]})\n${hwLink(g.id,l)}`,T('שיעורי בית','Homework'))};
@@ -1717,7 +1736,8 @@ function hwBar(){const b=$('hwBar');if(!b)return;const h=st.hw;const g=h&&GAMES.
 function checkHw(){const m=location.hash.match(/^#hw=(\w+)\.(\d)$/);if(!m)return;
   const g=GAMES.find(x=>x.id===m[1]&&!x.soon),l=+m[2]-1;history.replaceState(null,'',location.href.split('#')[0]);
   if(!g||l<0||l>MAXL){toast(T('הקישור לא תקין','Invalid link'));return}
-  st.hw={g:g.id,l,at:Date.now()};save();renderHome();show('home');
+  endRound();$('veil').classList.remove('on');
+  if(!st.hw||st.hw.g!==g.id||st.hw.l!==l)st.hw={g:g.id,l,at:Date.now()};save();renderHome();show('home');
   if(!st.seen[g.id]){st.seen[g.id]=1;save();showRules(g,()=>{curG=g;startGame(g,l)})}else{curG=g;startGame(g,l)}}
 function hwSummary(){const h=st.hw,g=GAMES.find(x=>x.id===h.g);
   if(EN)return `Road to the Tonic · Homework\n${g.name} (level ${h.l+1} · ${S.levels[h.l]})\n${h.last.c}/${h.last.t} correct · ${'★'.repeat(h.last.s)}${'☆'.repeat(3-h.last.s)}\n${new Date(h.last.at).toLocaleDateString('en-GB')}`;
@@ -1737,7 +1757,6 @@ $('setBtn').onclick=()=>{sfx('tap');
   <div class="set-row"><span>${T('כל הרמות','All levels')}</span><button class="pill" id="lockB">${st.unlockAll?T('🔓 פתוחות','🔓 Unlocked'):T('🔒 נעולות','🔒 Locked')}</button></div>
   <div id="pwRow" style="display:none;margin:4px 0 10px"><div style="display:flex;gap:8px"><input id="pwIn" type="password" inputmode="numeric" autocomplete="off" placeholder="${T('סיסמה','Password')}" style="flex:1;min-width:0;font:inherit;font-size:18px;padding:8px 12px;border:3px solid var(--ink);border-radius:14px;background:var(--pill);color:var(--txt);text-align:center"><button class="pill" id="pwOk">${T('אישור','OK')}</button></div><p id="pwErr" style="color:#c0392b;font-size:14px;text-align:center;margin:6px 0 0;min-height:1em"></p></div>
   <div class="set-row"><span>${T('איפוס התקדמות','Reset progress')}</span><button class="pill rst" id="rstB">${T('איפוס','Reset')}</button></div>
-  <input type="file" id="impF" accept=".json,.txt,application/json,text/plain" hidden>
   <p style="font-size:12px;color:var(--mut);text-align:center;margin-top:14px;direction:ltr">Fonts: Fredoka © The Fredoka Project Authors · Secular One © The Secular One Project Authors · SIL Open Font License 1.1</p>
   <button class="bigbtn" id="closeSet">${T('סגור','Close')}</button>`;
   $('veil').classList.add('on');
@@ -1749,10 +1768,9 @@ $('setBtn').onclick=()=>{sfx('tap');
   function showRaw(t){$('sheet').insertAdjacentHTML('beforeend',`<textarea readonly style="width:100%;height:90px;margin-top:10px;direction:ltr;font-size:12px">${t.replace(/</g,'&lt;')}</textarea>`)}
   $('lockB').onclick=()=>{sfx('tap');$('pwRow').style.display='';$('pwIn').focus()};
   const tryPw=()=>{if(pwHash($('pwIn').value.trim())!==PW_H){sfx('bad');$('pwErr').textContent=T('סיסמה שגויה','Wrong password');$('pwIn').value='';return}
-    st.unlockAll=!st.unlockAll;save();sfx('good');toast(st.unlockAll?T('כל הרמות פתוחות','All levels unlocked'):T('הרמות נעולות שוב','Levels locked again'));$('setBtn').click()};
+    st.unlockAll=!st.unlockAll;save();sfx('ok');toast(st.unlockAll?T('כל הרמות פתוחות','All levels unlocked'):T('הרמות נעולות שוב','Levels locked again'));$('setBtn').click()};
   $('pwOk').onclick=tryPw;$('pwIn').onkeydown=e=>{if(e.key==='Enter')tryPw();else $('pwErr').textContent=''};
   $('impB').onclick=()=>{sfx('tap');importSheet()};
-  $('impF').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{let d;try{d=readBackup(t)}catch(err){toast(T('קובץ לא תקין','Invalid file'));return}applyBackup(d)})};
   $('rstB').onclick=e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure=1;b.textContent=T('בטוח? לחץ שוב','Sure? Tap again');return}st=Object.assign(newDef(),{theme:st.theme,sound:st.sound,lang:st.lang});save();renderHome();$('veil').classList.remove('on');toast(T('ההתקדמות אופסה','Progress reset'))};
   $('closeSet').onclick=()=>{$('veil').classList.remove('on')};
 };
