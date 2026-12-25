@@ -43,14 +43,13 @@ button.pill:active,.press:active{transform:translateY(3px);box-shadow:0 1px 0 va
 .cat:hover{animation:none;transform:translateY(-3px) rotate(-1deg)}
 .cat2{animation:popc .45s cubic-bezier(.34,1.56,.64,1) both}
 .cat2 .ic{animation:bob 2.6s ease-in-out infinite}
-.cat2:nth-child(2) .ic{animation-delay:.5s}.cat2:nth-child(3) .ic{animation-delay:1s}.cat2:nth-child(4) .ic{animation-delay:1.5s}.cat2:nth-child(5) .ic{animation-delay:2s}
+.cat2:nth-child(2) .ic{animation-delay:.5s}.cat2:nth-child(3) .ic{animation-delay:1s}.cat2:nth-child(4) .ic{animation-delay:1.5s}.cat2:nth-child(5) .ic{animation-delay:2s}.cat2:nth-child(6) .ic{animation-delay:.8s}
 .catgrid{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
 .catgrid .card{width:calc(50% - 8px)}
 .catgrid .cathead{width:100%}
 @media(min-width:900px){.catgrid .card{width:calc(33.333% - 11px)}}
 .catgrid.home{max-width:640px;margin:0 auto}
 .catgrid.home .card{width:calc(50% - 8px)}
-.catgrid.home .card.solo{margin:0 calc(25% + 4px)}
 .ivs{font-size:.85em;opacity:.8;margin-inline-start:4px}
 .ans .ivs{display:block;margin:2px 0 0}
 .go-now{transform:scale(.94)!important;transition:transform .12s}
@@ -258,6 +257,8 @@ html[dir=ltr] .l .st,html[dir=ltr] .cat .go{margin-right:0;margin-left:auto}
 html[dir=ltr] .rules ol{padding-right:0;padding-left:22px}
 html[dir=ltr] .rules td:first-child{padding-left:4px;padding-right:10px}
 /* v1.40 learning stations */
+#instStage{padding-top:14vh}
+.wres{text-align:center;font-size:20px;font-weight:600;margin:4px 0 20px}.wres b{display:block;font-size:54px;line-height:1.2;direction:ltr}
 .ldots{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;direction:ltr}.ldots i{width:12px;height:12px;border-radius:50%;border:2.5px solid var(--ink);background:var(--pill)}.ldots i.on{background:var(--teal)}
 [data-theme=dark] .ldots i{border-color:var(--mut)}
 html[dir=rtl] .ldots{direction:rtl}
@@ -335,10 +336,13 @@ html[dir=rtl] .ldots{direction:rtl}
   <div class="top"><button class="pill" data-go="home">→ חזרה</button><span class="pill" id="xp2">⭐ 0</span></div>
   <div class="gicon" id="lvIcon"></div>
   <div class="q" id="lvTitle"></div>
-  <div class="hint">בחר דרגת קושי</div>
+  <div class="hint" id="lvHint">בחר דרגת קושי</div>
   <div class="lv" id="levels"></div>
   <div class="helpwrap"><button class="pill icon-btn help" id="helpLv" aria-label="חוקים">?</button></div>
 </section>
+
+<!-- INSTRUMENT -->
+<section class="screen" id="s-inst"><div class="stage" id="instStage"></div></section>
 
 <!-- LEARN -->
 <section class="screen" id="s-learn">
@@ -467,7 +471,7 @@ const NOSIG=T('בלי סימנים','No sharps or flats');
 if(EN){document.documentElement.lang='en';document.documentElement.dir='ltr';document.title=APP}
 
 // ===== Strings =====
-const VERSION='v1.40';
+const VERSION='v1.41';
 const S={
   modes:{major:"מז'ור",minor:'מינור',harm:'מינור הרמוני',mel:'מינור מלודי'},
   levels:['קל','בינוני','קשה','קשה מאוד','מאסטר'],
@@ -611,6 +615,7 @@ const WARM_GAMES={iv:{id:'w_iv',name:T('מרווחים','Intervals'),sub:T('מה
  sig:{id:'w_sig',name:T('סימני סולם','Key signatures'),sub:T('כמה סימנים? מי המקביל?','How many? Which relative?'),ic:'🔑',col:'#B9F18C'},
  ct:{id:'w_ct',name:T('צלילי אקורד','Chord tones'),sub:T('מה הטרצה?','Which 3rd?'),ic:'🎯',col:'#8EC5FF'}};
 const CATS=[
+ {id:'learn',name:T('תחנות לימוד','Learning stations'),ic:'🎓',col:'#D7B8FF',learn:1},
  {id:'warm',name:T('חימום','Warm-up'),ic:'🔥',col:'#FFE14D',warm:['iv','acc','sig','ct']},
  {id:'base',name:T('יסודות','Basics'),ic:'🧱',col:'#FFC98B',games:['chord','scale']},
  {id:'inkey',name:T('אקורדים בסולם','Chords in a key'),ic:'🏠',col:'var(--c2)',games:['deg','key','odd']},
@@ -630,22 +635,22 @@ function renderHome(){
   if(!inCat){
     $('games').className='catgrid home';
     $('games').innerHTML=CATS.map((c,ci)=>{let names,tot,max;
-      if(c.warm){names=c.warm.map(k=>WARM_GAMES[k].name);tot=c.warm.filter(k=>st.warmT[k]&&parseInt(st.warmT[k])>=8).length;max=c.warm.length}
+      if(c.learn){const ids=Object.keys(LESSONS);names=[T('שומעים','Listen'),T('רואים','See'),T('מנסים','Try')];tot=ids.filter(lDone).length;max=ids.length}
+      else if(c.warm){names=c.warm.map(k=>WARM_GAMES[k].name);tot=c.warm.filter(k=>st.warmT[k]&&parseInt(st.warmT[k])>=8).length;max=c.warm.length}
       else{const gs=c.games.map(id=>GAMES.find(g=>g.id===id));names=gs.map(g=>g.name);tot=gs.reduce((a,g)=>a+[0,1,2,3,4].reduce((b,l)=>b+starsOf(g.id,l),0),0);max=gs.length*15}
-      return `<button class="card cat2${c.warm?' solo':''}" style="background:${c.col};animation-delay:${ci*.07}s" data-c="${c.id}">${tot&&!c.warm?`<span class="stars">★ ${tot}/${max}</span>`:''}<div class="ic">${c.ic}</div><b>${c.name}</b><small>${names.join(' · ')}</small></button>`}).join('');
-    document.querySelectorAll('#games .cat2').forEach(b=>b.onclick=()=>{sfx('tap');curCat=b.dataset.c;renderHome();toTop()});
+      return `<button class="card cat2" style="background:${c.col};animation-delay:${ci*.07}s" data-c="${c.id}">${tot&&!c.warm?`<span class="stars">${c.learn?'✓':'★'} ${tot}/${max}</span>`:''}<div class="ic">${c.ic}</div><b>${c.name}</b><small>${names.join(' · ')}</small></button>`}).join('');
+    document.querySelectorAll('#games .cat2').forEach(b=>b.onclick=()=>{sfx('tap');if(b.dataset.c==='learn'){openLessons();return}curCat=b.dataset.c;renderHome();toTop()});
     hwBar();$('ver').textContent=VERSION;return;
   }
   $('hwBar').hidden=true;
   $('games').className='catgrid';
   const head=`<div class="cathead" style="grid-column:1/-1"><button class="pill" id="catBack">${BACK}</button><h2>${inCat.ic} ${inCat.name}</h2></div>`;
   if(inCat.warm){
-    $('games').innerHTML=head+inCat.warm.map(k=>{const w=WARM_GAMES[k];return `<button class="card" style="background:${w.col}" data-w="${k}">${st.warmT[k]?`<span class="stars">${st.warmT[k]}</span>`:''}<div class="ic">${w.ic}</div><b>${w.name}</b><small>${w.sub}</small></button>`}).join('')+`<button class="bigbtn" id="lsB" style="margin-top:8px">${T('תחנות לימוד','Learning stations')}</button>`;
+    $('games').innerHTML=head+inCat.warm.map(k=>{const w=WARM_GAMES[k];return `<button class="card" style="background:${w.col}" data-w="${k}">${st.warmT[k]?`<span class="stars">${st.warmT[k]}</span>`:''}<div class="ic">${w.ic}</div><b>${w.name}</b><small>${w.sub}</small></button>`}).join('');
     $('catBack').onclick=()=>{sfx('tap');curCat=null;renderHome();toTop()};
     document.querySelectorAll('#games [data-w]').forEach(b=>b.onclick=()=>{sfx('tap');const k=b.dataset.w,w=WARM_GAMES[k];
       const go=()=>needLesson(w.id)?learn(w.id,()=>startWarm(k),()=>{renderHome();show('home')}):startWarm(k);
       if(!st.seen[w.id]){st.seen[w.id]=1;save();showRules({id:w.id,name:w.name,ic:w.ic},go)}else go()});
-    $('lsB').onclick=()=>{sfx('tap');lessonList()};
     $('ver').textContent=VERSION;return;
   }
   $('games').innerHTML=head+inCat.games.map(id=>GAMES.find(g=>g.id===id)).map(g=>{
@@ -714,6 +719,7 @@ function showRules(g,onClose){
 $('helpLv').onclick=()=>{sfx('tap');showRules(curG)};
 function openLevels(g){
   if(!st.seen[g.id])setTimeout(()=>{if(curG!==g||st.seen[g.id]||!$('s-levels').classList.contains('on')||$('veil').classList.contains('on'))return;st.seen[g.id]=1;save();showRules(g)},350); // v1.39: only if still on this screen
+  $('lvHint').style.display=$('helpLv').style.display='';
   curG=g;$('lvIcon').textContent=g.ic;$('lvIcon').style.background=g.col;$('lvTitle').textContent=g.name;
   $('levels').innerHTML=S.levels.map((n,l)=>{const u=unlocked(g.id,l),s=starsOf(g.id,l);
     return `<button class="l${u?'':' locked'}" style="background:${LVCOL[l]};animation:pop .4s ${l*.08}s both" data-l="${l}"><div class="num">${l+1}</div><div><b>${n}</b><small>${bd(g.lv[l])}</small></div><span class="st">${u?'★'.repeat(s)+'☆'.repeat(3-s):'🔒'}</span></button>`}).join('');
@@ -791,7 +797,7 @@ function explain(html,proof){
   $('veil').classList.add('on');
   $('gotIt').onclick=()=>{sfx('tap');$('veil').classList.remove('on');R.paused=false;if(R.after){const f=R.after;R.after=null;f()}else{R.q++;nextQ()}};
 }
-$('quitBtn').onclick=()=>{endRound();sfx('tap');if(R&&R.warm){$('hearts').style.visibility='';renderHome();show('home')}else openLevels(curG)};
+$('quitBtn').onclick=()=>{endRound();sfx('tap');if(R&&R.warm){$('hearts').style.visibility='';curCat='warm';renderHome();show('home')}else openLevels(curG)};
 
 function finish(){
   stopTimer();$('prog').style.width='100%';
@@ -818,7 +824,7 @@ function finish(){
   if(isHw){st.hw.last={c:R.correct,t:R.total,s:stars,at:Date.now()};st.hw.best=Math.max(st.hw.best||0,stars);save()}
   $('hwSend').style.display=isHw?'':'none';
 }
-$('againBtn').onclick=()=>{sfx('tap');if(R&&R.warm)startWarm(R.topic);else startGame(curG,curL)};
+$('againBtn').onclick=()=>{sfx('tap');startGame(curG,curL)};
 $('nextLvBtn').onclick=()=>{sfx('tap');startGame(curG,curL+1)};
 
 // distractor helpers
@@ -1743,11 +1749,13 @@ function warmFinish(){
   stopTimer();$('prog').style.width='100%';$('hearts').style.visibility='';
   st.warmT=st.warmT||{};if(!st.warmT[R.topic]||R.correct>=parseInt(st.warmT[R.topic]))st.warmT[R.topic]=`${R.correct}/10`;const today=new Date().toDateString(),y=yday();
   if(st.last!==today){st.streak=st.last===y?st.streak+1:1;st.last=today}save();
-  $('resMsg').textContent=R.correct>=9?T('בסיס חזק!','Solid basics!'):R.correct>=7?T('יפה מאוד!','Very nice!'):T('יש על מה לעבוד','Room to improve');
-  $('resStars').style.display='none';
-  $('resScore').innerHTML=`${WARM_GAMES[R.topic].ic} ${WARM_GAMES[R.topic].name}: ${R.correct}/10 ${T('נכונות','correct')}`+(R.correct<7?`<p style="margin-top:12px;font-size:17px">${T('כדאי לשחק עוד סיבוב לפני שממשיכים','Worth another round before moving on')}</p>`:'');
-  $('resUnlock').innerHTML='';$('nextLvBtn').style.display='none';$('hwSend').style.display='none';
-  show('result');if(R.correct>=7)setTimeout(()=>{if(!$('s-result').classList.contains('on'))return;sfx('win');rain(R.correct>=9?200:100)},300);
+  // v1.41: back to the warm-up menu, the score is shown over it
+  const w=WARM_GAMES[R.topic],k=R.topic,n=R.correct;curCat='warm';renderHome();show('home');
+  $('sheet').innerHTML=`<h3>${n>=9?T('בסיס חזק!','Solid basics!'):n>=7?T('יפה מאוד!','Very nice!'):T('יש על מה לעבוד','Room to improve')}</h3><div class="wres"><b>${n}/10</b>${w.ic} ${w.name}</div>
+   <div class="row-btns"><button class="bigbtn" id="wAgain">${T('שוב!','Again!')}</button><button class="bigbtn ghost" id="wOk">${T('סגור','Close')}</button></div>`;
+  $('veil').classList.add('on');const off=()=>{sfx('tap');$('veil').classList.remove('on')};
+  $('wOk').onclick=off;$('wAgain').onclick=()=>{off();startWarm(k)};
+  if(n>=7)setTimeout(()=>{if($('wOk')&&$('veil').classList.contains('on')){sfx('win');rain(n>=9?200:100)}},300);
 }
 
 // ===== v1.40: learning stations (listen, see, try once – no hearts, no timer) =====
@@ -1759,7 +1767,7 @@ const symCh=s=>{const [,r,q]=s.match(/^([A-G][#b]?)(.*)$/);return chordOf(parseN
 const rich=t=>t.replace(/([^\s{}]*-)?\{([^}]+)\}([.,:?)]*)/g,(_,a,x,z)=>`<span class="nb">${a||''}${L(x)}${z}</span>`); // a prefix or a full stop never drops to another line
 const FAM=(k,hl=[])=>diatonic(mkKey(k,'major'),false,false).map((c,d)=>({c,lab:roman(d,c),hl:hl.includes(d)}));
 const LESSONS={
- abc:{name:T('שבע אותיות','Seven letters'),ic:'🔤',steps:()=>[
+ abc:{name:T('שבע אותיות','Seven letters'),ic:'🔤',sub:T('שמות התווים','Note names'),steps:()=>[
   {t:T('לכל תו יש שם של אות. אחרי {B} חוזרים ל-{C}.','Every note has a letter name. After {B} we are back at {C}.'),m:'C4:a D4 E4 F4 G4 A4 B4 C5:a',seq:1},
   {t:PNO()?T('חצי טון הוא הצעד הכי קטן: הקליד הצמוד, לבן או שחור. {♯} עולה חצי טון, {♭} יורד חצי טון.','A half step is the smallest step: the very next key, white or black. {♯} goes up a half step, {♭} goes down.')
     :T('חצי טון הוא הצעד הכי קטן: סריג אחד. {♯} עולה חצי טון, {♭} יורד חצי טון.','A half step is the smallest step: one fret. {♯} goes up a half step, {♭} goes down.'),m:'F4 F#4:a Bb4:a B4',seq:1},
@@ -1818,7 +1826,8 @@ const LESSONS={
   {t:T('לכל מודוס סימן היכר. לחץ כדי לשמוע מ-{C}.','Every mode has its own mark. Tap to hear it from {C}.'),modes:1},
   {t:T('הפוך את {C} מז\'ור למיקסולידי: לחץ על ה-7 הנמוכה.','Turn {C} major into Mixolydian: tap the lowered 7th.'),m:'F4 G4 A4 C5:a',lo:65,hi:72,tap:'Bb4',hint:T('חצי טון מתחת ל-{B}, טון מתחת ל-{C}','A half step below {B}, a whole step below {C}')}]},
 };
-Object.keys(LESSONS).forEach(id=>{const g=GAMES.find(x=>x.id===id)||Object.values(WARM_GAMES).find(x=>x.id===id);if(g){LESSONS[id].name=g.name;LESSONS[id].ic=g.ic}});
+Object.keys(LESSONS).forEach(id=>{const g=GAMES.find(x=>x.id===id)||Object.values(WARM_GAMES).find(x=>x.id===id);if(g){LESSONS[id].name=g.name;LESSONS[id].ic=g.ic;LESSONS[id].sub=g.sub}});
+const lDone=id=>st.seen['L_'+id]===2; // 1 = skipped, 2 = done to the end
 let LN=null; // the open station
 const lLater=(fn,ms)=>{const x=LN,k=x&&x.tick;setTimeout(()=>{if(x&&LN===x&&x.tick===k)fn()},ms)};
 // first time only, and never for someone who already earned stars there
@@ -1826,21 +1835,18 @@ function needLesson(id){return !!LESSONS[id]&&!st.seen['L_'+id]&&(id.startsWith(
 function enterGame(g,l){if(l===0&&needLesson(g.id))learn(g.id,()=>startGame(g,l),()=>openLevels(g));else startGame(g,l)}
 function learn(id,done,back,replay){
   endRound();LN={id,done,back,replay,i:0,tick:0};
-  LN.make=()=>[...(LN.withInst?[{inst:1}]:[]),...(LN.withAbc?LESSONS.abc.steps().map(s=>({...s,of:'abc'})):[]),...LESSONS[id].steps().map(s=>({...s,of:id}))];
-  LN.withInst=!replay&&!st.seen.inst;LN.withAbc=!replay&&id!=='abc'&&!st.seen.L_abc;
+  LN.make=()=>[...(LN.withAbc?LESSONS.abc.steps().map(s=>({...s,of:'abc'})):[]),...LESSONS[id].steps().map(s=>({...s,of:id}))];
+  LN.withAbc=!replay&&id!=='abc'&&!st.seen.L_abc;
   drawLesson();show('learn');
 }
-function endLesson(go){const x=LN;LN=null;if(!x)return;if(go==='back'){x.back();return}st.seen['L_'+x.id]=1;if(x.withAbc)st.seen.L_abc=1;save();x.done()}
+function endLesson(go){const x=LN;LN=null;if(!x)return;if(go==='back'){x.back();return}const v=go==='done'?2:1,mark=id=>st.seen['L_'+id]=Math.max(st.seen['L_'+id]||0,v);mark(x.id);if(x.withAbc)mark('abc');save();x.done()}
 $('lnQuit').onclick=()=>{sfx('tap');endLesson('back')};
-$('lnSkip').onclick=()=>{sfx('tap');endLesson('done')};
+$('lnSkip').onclick=()=>{sfx('tap');endLesson('skip')};
 function drawLesson(){
   const all=LN.make(),s=all[LN.i],x=LN;x.tick++;
   $('lnDots').innerHTML=all.map((_,i)=>`<i class="${i<=x.i?'on':''}"></i>`).join('');
-  $('lnSkip').textContent=x.replay?T('סיום','Done'):T('דלג','Skip');
+  $('lnSkip').textContent=T('דלג','Skip');$('lnSkip').style.visibility=x.replay?'hidden':'';
   const box=$('lnStage');
-  if(s.inst){
-    box.innerHTML=`<div class="q">${T('על מה מנגנים?','What do you play?')}</div><div class="ans">${[['guitar','🎸',T('גיטרה','Guitar'),'#FFC98B'],['piano','🎹',T('פסנתר','Piano'),'#8EC5FF']].map(([v,ic,n,c])=>`<button class="b inst" data-v="${v}" style="background:${c}"><span>${ic}</span>${n}</button>`).join('')}</div>`;
-    box.querySelectorAll('.b').forEach(b=>b.onclick=()=>{st.inst=b.dataset.v;st.seen.inst=1;save();sfx('ok');next()});return}
   const L_=LESSONS[s.of],last=x.i===all.length-1,isTry=s.tap||s.pick;
   const marks=s.m?s.m.split(' ').map(lNote):[];
   box.innerHTML=`<div class="q">${L_.ic} ${L_.name}</div><p class="ltxt">${rich(s.t)}</p>${s.row?rowHTML(s.row,0):''}${s.row2?rowHTML(s.row2,1):''}<div id="lnInst"></div>
@@ -1896,11 +1902,14 @@ function drawInst(box,marks,s,onTap){
   }
   if(onTap)box.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>onTap(+b.dataset.m,b));
 }
-function lessonList(){
-  $('sheet').innerHTML=`<h3>${T('תחנות לימוד','Learning stations')}</h3><div class="ans three">${Object.keys(LESSONS).map((id,i)=>`<button class="b" data-l="${id}" style="background:${['#4ECDC4','#FF9F80','#D7B8FF','#8EC5FF'][i%4]}">${LESSONS[id].ic} ${LESSONS[id].name}</button>`).join('')}</div><button class="bigbtn ghost" id="llX">${T('סגור','Close')}</button>`;
-  $('veil').classList.add('on');$('llX').onclick=()=>$('veil').classList.remove('on');
-  const home=()=>{renderHome();show('home')};
-  $('sheet').querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{sfx('tap');$('veil').classList.remove('on');learn(b.dataset.l,home,home,true)});
+// v1.41: same display as the levels of a game
+function openLessons(last){
+  curG=null;curCat=null;const c=CATS.find(x=>x.learn);$('lvIcon').textContent=c.ic;$('lvIcon').style.background=c.col;$('lvTitle').textContent=c.name;
+  $('lvHint').style.display=$('helpLv').style.display='none';$('xp2').textContent='⭐ '+st.xp.toLocaleString();
+  $('levels').innerHTML=Object.keys(LESSONS).map((id,i)=>{const L_=LESSONS[id];
+    return `<button class="l" style="background:${LVCOL[i%5]};animation:pop .4s ${Math.min(i,6)*.08}s both" data-l="${id}"><div class="num">${i+1}</div><div><b>${L_.ic} ${L_.name}</b><small>${L_.sub}</small></div>${lDone(id)?`<span class="st" aria-label="${T('הושלם','Done')}">✓</span>`:''}</button>`}).join('');
+  document.querySelectorAll('#levels .l').forEach(b=>b.onclick=()=>{sfx('tap');const id=b.dataset.l,back=()=>openLessons(id);learn(id,back,back,true)});
+  show('levels');if(last)document.querySelector(`#levels [data-l="${last}"]`).scrollIntoView({block:'center'});
 }
 
 // ===== v1.34: backup code, homework links =====
@@ -1909,7 +1918,7 @@ function backupCode(){const d=Object.assign({},st);delete d.unlockAll;delete d.h
 function readBackup(t){t=(t||'').trim();let d;
   if(/^HQ1-/.test(t))d=JSON.parse(b64d(t.slice(4).replace(/\s+/g,'')));else d=JSON.parse(t);
   if(!d||!d.stars||typeof d.stars!=='object')throw 0;delete d.unlockAll;delete d.hw;delete d.lang;return d}
-function applyBackup(d){st=Object.assign(newDef(),d,{theme:st.theme,sound:st.sound,lang:st.lang,inst:d.inst==='piano'||d.inst==='guitar'?d.inst:st.inst});st.seen=Object.assign({},st.seen);save();applyTheme();renderHome();toast(T('ההתקדמות נטענה','Progress loaded'));$('veil').classList.remove('on')}
+function applyBackup(d){st=Object.assign(newDef(),d,{theme:st.theme,sound:st.sound,lang:st.lang,inst:d.inst==='piano'||d.inst==='guitar'?d.inst:st.inst});st.seen=Object.assign({},st.seen,{inst:1});save();applyTheme();renderHome();toast(T('ההתקדמות נטענה','Progress loaded'));$('veil').classList.remove('on')}
 async function shareText(t,title){
   if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({text:t,title});return}catch(e){if(e&&e.name==='AbortError')return}}
   try{await navigator.clipboard.writeText(t);toast(T('הועתק','Copied'))}catch(e){prompt(T('העתק:','Copy:'),t)}}
@@ -1949,7 +1958,7 @@ function hwBar(){const b=$('hwBar');if(!b)return;const h=st.hw;const g=h&&GAMES.
   b.innerHTML=`<span>📝 ${T('שיעורי בית','Homework')}: ${g.ic} ${g.name} · ${T('דרגה','level')} ${h.l+1}${best}</span><button class="pill" id="hwGo">${T('שחק','Play')}</button><button class="pill icon-btn" id="hwX" aria-label="${T('סגור','Close')}">✕</button>`;b.hidden=false;
   $('hwGo').onclick=()=>{sfx('tap');curG=g;enterGame(g,h.l)};
   $('hwX').onclick=()=>{sfx('tap');delete st.hw;save();hwBar()};}
-function checkHw(){const m=location.hash.match(/^#hw=(\w+)\.(\d)$/);if(!m)return;
+function checkHw(){if(!st.seen.inst)return;const m=location.hash.match(/^#hw=(\w+)\.(\d)$/);if(!m)return;
   const g=GAMES.find(x=>x.id===m[1]&&!x.soon),l=+m[2]-1;history.replaceState(null,'',location.href.split('#')[0]);
   if(!g||l<0||l>MAXL){toast(T('הקישור לא תקין','Invalid link'));return}
   endRound();LN=null;$('veil').classList.remove('on');
@@ -1989,11 +1998,19 @@ $('setBtn').onclick=()=>{sfx('tap');
     st.unlockAll=!st.unlockAll;save();sfx('ok');toast(st.unlockAll?T('כל הרמות פתוחות','All levels unlocked'):T('הרמות נעולות שוב','Levels locked again'));$('setBtn').click()};
   $('pwOk').onclick=tryPw;$('pwIn').onkeydown=e=>{if(e.key==='Enter')tryPw();else $('pwErr').textContent=''};
   $('impB').onclick=()=>{sfx('tap');importSheet()};
-  $('rstB').onclick=e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure=1;b.textContent=T('בטוח? לחץ שוב','Sure? Tap again');return}st=Object.assign(newDef(),{theme:st.theme,sound:st.sound,lang:st.lang,inst:st.inst});save();renderHome();$('veil').classList.remove('on');toast(T('ההתקדמות אופסה','Progress reset'))};
+  $('rstB').onclick=e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure=1;b.textContent=T('בטוח? לחץ שוב','Sure? Tap again');return}st=Object.assign(newDef(),{theme:st.theme,sound:st.sound,lang:st.lang,inst:st.inst,seen:{inst:1}});save();renderHome();$('veil').classList.remove('on');toast(T('ההתקדמות אופסה','Progress reset'))};
   $('closeSet').onclick=()=>{$('veil').classList.remove('on')};
 };
 
-applyTheme();renderHome();checkHw();
+// v1.41: the instrument is asked once, when the app is opened for the first time
+function askInst(done){
+  const box=$('instStage');
+  box.innerHTML=`<div class="q">${T('על מה מנגנים?','What do you play?')}</div><div class="ans">${[['guitar','🎸',T('גיטרה','Guitar'),'#FFC98B'],['piano','🎹',T('פסנתר','Piano'),'#8EC5FF']].map(([v,ic,n,c])=>`<button class="b inst" data-v="${v}" style="background:${c}"><span>${ic}</span>${n}</button>`).join('')}</div>`;
+  box.querySelectorAll('.b').forEach(b=>b.onclick=()=>{st.inst=b.dataset.v;st.seen.inst=1;save();sfx('ok');done()});
+  $('ver').textContent=VERSION;show('inst');
+}
+function start(){if(!st.seen.inst){askInst(start);return}renderHome();show('home');checkHw()}
+applyTheme();start();
 if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude\.ai|claudeusercontent/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
