@@ -4,7 +4,7 @@
 - `index.html` – כל האפליקציה בקובץ אחד: HTML, CSS (כולל גופנים מוטמעים ב-base64) ו-JS. אין build ואין תלויות.
 - `sw.js` – service worker לעבודה offline (cache בשם `rtt-vX.XX`).
 - `versions/` – העתק ממוספר של `index.html` לכל גרסה: `road-to-tonic-vX.XX.html`.
-- מסכים (`<section class="screen" id="s-…">`): `home`, `levels`, `play`, `result`. מעבר בין מסכים: `show(id)`.
+- מסכים (`<section class="screen" id="s-…">`): `home`, `levels`, `learn` (תחנות לימוד, `LESSONS`), `play`, `result`. מעבר בין מסכים: `show(id)`.
 - נתונים ב-JS: `GAMES` (המשחקים), `CATS` (קטגוריות), `RULES` (חוקי כל משחק), `MAJOR_TONICS`/`MINOR_TONICS`/`COFM` (מעגל הקווינטות), `QIV` (מבנה אקורדים).
 - התקדמות נשמרת ב-`localStorage` תחת המפתח `harmonyQuest`.
 - שפה: עברית כברירת מחדל (RTL), אנגלית מההגדרות (`EN`, `T('עברית','English')`). כל טקסט חדש – בשתי השפות.
@@ -35,7 +35,7 @@
 - בדיקות הגודל (390 ו-1280, כלל 5) נשארות.
 
 ## מה אסור לשבור
-- שמירת ההתקדמות: מפתח `harmonyQuest` ופורמט האובייקט (`xp`, `stars`, `streak`, `last`, `theme`, `sound`, `seen`, `lang`). שינוי מבנה – רק עם ברירת מחדל ב-`newDef()` כדי שמשתמשים קיימים לא יאבדו כוכבים.
+- שמירת ההתקדמות: מפתח `harmonyQuest` ופורמט האובייקט (`xp`, `stars`, `streak`, `last`, `theme`, `sound`, `seen`, `lang`, `inst`). שינוי מבנה – רק עם ברירת מחדל ב-`newDef()` כדי שמשתמשים קיימים לא יאבדו כוכבים.
 - קוד גיבוי וייבוא התקדמות, איפוס, וקישורי שיעורי בית.
 - עבודה offline: `sw.js` ותקינות ה-cache; שם ה-cache חייב להתעדכן עם הגרסה.
 - אפשרות האנגלית בהגדרות (`EN`) ואיות נכון של תווים (דיאז/במול/כפול) לפי המפתח.

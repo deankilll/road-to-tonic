@@ -18,7 +18,7 @@
 [data-theme=dark]{--bg:#1C1230;--dots:#33224F;--scr:#241838;--ink:#0E0818;--txt:#FFF3D6;--pill:#33254D;--mut:rgba(255,243,214,.7);--sheet:#2E2147}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow-x:hidden}
-body{background:var(--bg);background-image:radial-gradient(var(--dots) 2px,transparent 2px);background-size:26px 26px;font-family:Fredoka,system-ui,sans-serif;color:var(--txt);overflow-x:hidden;transition:background-color .3s}
+body{background:var(--bg);background-image:radial-gradient(var(--dots) 2px,transparent 2px);background-size:26px 26px;font-family:Fredoka,system-ui,sans-serif;font-kerning:none;color:var(--txt);overflow-x:hidden;transition:background-color .3s}
 button{font:inherit;color:inherit;cursor:pointer;border:none;background:none}
 .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
 #app{overflow-x:clip;max-width:520px;margin:0 auto;min-height:100%;background:var(--scr);position:relative;padding:max(14px,env(safe-area-inset-top)) 18px 40px;transition:background-color .3s}
@@ -257,6 +257,52 @@ html[dir=ltr] .l,html[dir=ltr] .cat{text-align:left}
 html[dir=ltr] .l .st,html[dir=ltr] .cat .go{margin-right:0;margin-left:auto}
 html[dir=ltr] .rules ol{padding-right:0;padding-left:22px}
 html[dir=ltr] .rules td:first-child{padding-left:4px;padding-right:10px}
+/* v1.40 learning stations */
+.ldots{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;direction:ltr}.ldots i{width:12px;height:12px;border-radius:50%;border:2.5px solid var(--ink);background:var(--pill)}.ldots i.on{background:var(--teal)}
+[data-theme=dark] .ldots i{border-color:var(--mut)}
+html[dir=rtl] .ldots{direction:rtl}
+#lnStage .q{font-size:30px}
+.ltxt{font-size:20px;line-height:1.5;text-align:center;max-width:30em;margin:12px auto 18px;text-wrap:balance}
+.ltxt .ltr,.lhint .ltr{font-weight:600}.nb{white-space:nowrap}
+.lhint{min-height:30px;text-align:center;font-weight:600;font-size:18px;margin-top:14px}
+.lgo{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:10px;min-height:68px}.lgo .playb,.lgo .bigbtn{margin:0}
+.inst{font-size:24px;padding:26px 6px}.inst span{display:block;font-size:52px;line-height:1.2}
+.ltags{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:16px 0 0}
+.ltags>*{background:var(--pill);border:2.5px solid var(--ink);border-radius:14px;padding:6px 12px;font-size:17px;font-weight:600}
+.lmodes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.lmodes button{min-height:58px;font-size:14px;font-weight:400;line-height:1.3}.lmodes button b{display:block;font-size:18px;font-weight:600}.lmodes button.on{background:var(--c5);color:#2B1B3D}
+.lmodes button:last-child{grid-column:1/-1}
+.lcof{direction:ltr;display:block;width:min(300px,100%);margin:0 auto}.lcof text{text-anchor:middle;dominant-baseline:central;font-weight:600}
+.lrow{margin:0 0 18px}.lrow.few .slotw{max-width:84px}
+.chords .ch.okc{background:var(--green)}
+.sl.sing{animation:sing .35s}
+#lnInst{max-width:560px;margin:0 auto;direction:ltr}
+.gst{display:grid;position:relative;height:104px}
+.gst:before{content:'';position:absolute;inset:0 0 32px;background:#F3C98B;border:3px solid var(--ink);border-radius:6px}
+.gst:after{content:'';position:absolute;left:0;right:0;top:34px;height:4px;background:var(--ink)}
+[data-theme=dark] .gst:after{background:#2B1B3D}
+.gst .fr{position:relative;z-index:1;display:block;height:72px;border-right:2.5px solid #2B1B3D}
+.gst .fr:last-child{border-right:0}
+.gst .fr.open{border-right:8px solid #2B1B3D;background:var(--scr)}
+.gst .fr small{position:absolute;top:76px;left:0;right:0;text-align:center;font-size:14px;color:var(--txt)}
+.gst .fr em{position:absolute;top:2px;left:50%;transform:translateX(-50%);font-style:normal;font-size:13px;font-weight:600;color:#2B1B3D;white-space:nowrap}
+.d{position:absolute;top:36px;left:50%;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;background:#fff;color:#2B1B3D;border:3px solid #2B1B3D;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:17px;z-index:2}
+.gst.tiny .d{width:27px;height:27px;margin:-13.5px 0 0 -13.5px;font-size:14px;border-width:2px}
+.gst.tiny .fr small{font-size:12px}
+.d.a{background:var(--red)}.d.g{background:var(--green)}.d.f{opacity:.5}
+.d.sing{animation:singd .35s}@keyframes singd{50%{transform:scale(1.25)}}
+.gcap{text-align:center;font-size:14px;color:var(--mut);direction:rtl}html[dir=ltr] .gcap{direction:ltr}
+.pno{position:relative;display:flex;height:170px;border:3px solid var(--ink);border-radius:0 0 14px 14px;overflow:hidden;background:#2B1B3D}
+.pno .wk{position:relative;flex:1 1 0;min-width:0;background:#fff;border-right:2px solid #2B1B3D;display:block}
+.pno .wk:last-of-type{border-right:0}
+.pno .wk .d{top:auto;bottom:10px;margin:0 0 0 -19px}
+.pno .bk{position:absolute;top:0;height:60%;display:block}
+.pno .bk u{position:absolute;inset:0 18%;background:#2B1B3D;border-radius:0 0 8px 8px;text-decoration:none}
+.pno .bk .d{top:auto;bottom:6px;margin:0 0 0 -19px}
+.pno em{position:absolute;left:0;right:0;text-align:center;font-style:normal;font-weight:600;font-size:13px;color:#2B1B3D;bottom:50px}
+.pno .bk em{color:#fff;bottom:48px}
+.tap .fr:hover,.tap .wk:hover{background:rgba(78,205,196,.35)}.tap .bk:hover u{background:#5a4675}
+@media(max-width:389px){#lnInst{margin:0 -14px}}
+@media(max-width:360px){.pno .d{width:34px;height:34px;margin-left:-17px!important;font-size:15px}}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -292,6 +338,12 @@ html[dir=ltr] .rules td:first-child{padding-left:4px;padding-right:10px}
   <div class="hint">בחר דרגת קושי</div>
   <div class="lv" id="levels"></div>
   <div class="helpwrap"><button class="pill icon-btn help" id="helpLv" aria-label="חוקים">?</button></div>
+</section>
+
+<!-- LEARN -->
+<section class="screen" id="s-learn">
+  <div class="top"><button class="pill icon-btn" id="lnQuit" aria-label="יציאה">✕</button><span class="ldots" id="lnDots"></span><button class="pill" id="lnSkip">דלג</button></div>
+  <div class="stage" id="lnStage"></div>
 </section>
 
 <!-- PLAY -->
@@ -415,7 +467,7 @@ const NOSIG=T('בלי סימנים','No sharps or flats');
 if(EN){document.documentElement.lang='en';document.documentElement.dir='ltr';document.title=APP}
 
 // ===== Strings =====
-const VERSION='v1.39';
+const VERSION='v1.40';
 const S={
   modes:{major:"מז'ור",minor:'מינור',harm:'מינור הרמוני',mel:'מינור מלודי'},
   levels:['קל','בינוני','קשה','קשה מאוד','מאסטר'],
@@ -442,7 +494,7 @@ const GAMES=[
  {id:'chord',name:'בנה את האקורד',sub:'תו אחרי תו',ic:'🧱',col:'#FFC98B',
   lv:["משולשים מז'ור ומינור · שורש טבעי","+ מוקטן ומוגדל · כל השורשים","כל הספטאקורדים","ספטאקורדים · בלי שורש · היפוכים · קלפים אנהרמוניים","טנשנים · היפוכים · אקורדי ענק · שעון"]},
  {id:'prog',name:'מהלכים',sub:'קדנצות ושרשראות',ic:'🧭',col:'#FFB3C7',
-  lv:["IV–V–I · ii–V–I · I–IV–V","+ קדנצה מטעה ומהלכי פופ","+ מינור: iv–V–i · ♭VI–♭VII–i","שרשראות: דומיננטות · ii–V","תפקיד הדומיננטה · סולם מוסתר · שעון"]},
+  lv:["IV–V–I · ii–V–I · I–IV–V · עד 3 סימנים","+ קדנצה מטעה ומהלכי פופ","+ מינור: iv–V–i · ♭VI–♭VII–i","שרשראות: דומיננטות · ii–V","תפקיד הדומיננטה · שעון · בסוף סולם מוסתר"]},
 ];
 if(EN){const G={
  scale:['Which scale?','Notes → scale',['Major, up to 3 sharps/flats','All majors','+ natural minor','+ harmonic minor','+ melodic minor · timer']],
@@ -452,7 +504,7 @@ if(EN){const G={
  deg:['Which degree?','Roman numerals',['Triads · major, up to 3 sharps/flats','Triads · all majors','Triads · + natural minor','7th chords · major & minor','Reverse: degree → chord · timer']],
  mode:['Name the mode','Dorian, Lydian, Phrygian...',['7 modes on C','7 modes on every tonic','+ harmonic & melodic minor','+ Harmonic/Melodic minor 5th↓','Chord → scale · timer']],
  chord:['Build the chord','Note by note',['Major & minor triads · natural roots','+ dim & aug · all roots','All 7th chords','7th chords · no root · inversions · enharmonic cards','Tensions · inversions · big chords · timer']],
- prog:['Progressions','Cadences & chains',['IV–V–I · ii–V–I · I–IV–V','+ deceptive cadence & pop progressions','+ minor: iv–V–i · ♭VI–♭VII–i','Chains: dominants · ii–V','Dominant role · key hidden · timer']]};
+ prog:['Progressions','Cadences & chains',['IV–V–I · ii–V–I · I–IV–V · up to 3 sharps/flats','+ deceptive cadence & pop progressions','+ minor: iv–V–i · ♭VI–♭VII–i','Chains: dominants · ii–V','Dominant role · timer · key hidden at the end']]};
  GAMES.forEach(g=>{const e=G[g.id];if(e){g.name=e[0];g.sub=e[1];g.lv=e[2]}})}
 const LVCOL=['var(--c3)','var(--c5)','var(--c1)','var(--c2)','var(--c4)'];
 const MAXL=4;
@@ -461,7 +513,7 @@ const ROUND=10;
 const PW_H='poy8gi';function pwHash(t){let h=7;for(const c of t)h=(h*131+c.charCodeAt(0))%2176782335;return h.toString(36)}
 
 // ===== Storage =====
-const newDef=()=>({xp:0,stars:{},streak:0,last:'',theme:'auto',sound:true,seen:{}}); // v1.37: a fresh object every time, so a reset really clears the stars
+const newDef=()=>({xp:0,stars:{},streak:0,last:'',theme:'auto',sound:true,seen:{},inst:'guitar'}); // v1.37: a fresh object every time, so a reset really clears the stars
 let st=load();st.seen=Object.assign({},st.seen);st.stars=Object.assign({},st.stars);
 // v1.39: the calendar day before (24 hours back can skip a day when the clock changes)
 const yday=()=>{const d=new Date();d.setDate(d.getDate()-1);return d.toDateString()};
@@ -486,7 +538,7 @@ const keyText=k=>`${tonicName(k)} ${S.modes[k.mode]}`;
   const set=(sel,t)=>document.querySelectorAll(sel).forEach(e=>e.textContent=t);
   set('#s-levels .hint','Choose a level');set('#s-levels [data-go]',BACK);set('#againBtn','Again!');set('#nextLvBtn','Next level →');
   set('#s-result [data-go]','Home');set('#hwSend','📤 Send to teacher');set('#s-home .foot','Created by Dean Kilshtein');
-  [['themeBtn','Display mode'],['setBtn','Settings'],['helpLv','Rules'],['quitBtn','Quit']].forEach(([i,a])=>$(i).setAttribute('aria-label',a))})();
+  [['themeBtn','Display mode'],['setBtn','Settings'],['helpLv','Rules'],['quitBtn','Quit'],['lnQuit','Quit']].forEach(([i,a])=>$(i).setAttribute('aria-label',a))})();
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id==='s-'+id));toTop()}
 function toTop(){window.scrollTo(0,0);document.body.scrollTop=0} // v1.39: the body scrolls, not the window
 function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1800)}
@@ -588,10 +640,12 @@ function renderHome(){
   $('games').className='catgrid';
   const head=`<div class="cathead" style="grid-column:1/-1"><button class="pill" id="catBack">${BACK}</button><h2>${inCat.ic} ${inCat.name}</h2></div>`;
   if(inCat.warm){
-    $('games').innerHTML=head+inCat.warm.map(k=>{const w=WARM_GAMES[k];return `<button class="card" style="background:${w.col}" data-w="${k}">${st.warmT[k]?`<span class="stars">${st.warmT[k]}</span>`:''}<div class="ic">${w.ic}</div><b>${w.name}</b><small>${w.sub}</small></button>`}).join('');
+    $('games').innerHTML=head+inCat.warm.map(k=>{const w=WARM_GAMES[k];return `<button class="card" style="background:${w.col}" data-w="${k}">${st.warmT[k]?`<span class="stars">${st.warmT[k]}</span>`:''}<div class="ic">${w.ic}</div><b>${w.name}</b><small>${w.sub}</small></button>`}).join('')+`<button class="bigbtn" id="lsB" style="margin-top:8px">${T('תחנות לימוד','Learning stations')}</button>`;
     $('catBack').onclick=()=>{sfx('tap');curCat=null;renderHome();toTop()};
     document.querySelectorAll('#games [data-w]').forEach(b=>b.onclick=()=>{sfx('tap');const k=b.dataset.w,w=WARM_GAMES[k];
-      if(!st.seen[w.id]){st.seen[w.id]=1;save();showRules({id:w.id,name:w.name,ic:w.ic},()=>startWarm(k))}else startWarm(k)});
+      const go=()=>needLesson(w.id)?learn(w.id,()=>startWarm(k),()=>{renderHome();show('home')}):startWarm(k);
+      if(!st.seen[w.id]){st.seen[w.id]=1;save();showRules({id:w.id,name:w.name,ic:w.ic},go)}else go()});
+    $('lsB').onclick=()=>{sfx('tap');lessonList()};
     $('ver').textContent=VERSION;return;
   }
   $('games').innerHTML=head+inCat.games.map(id=>GAMES.find(g=>g.id===id)).map(g=>{
@@ -626,8 +680,8 @@ const RULES={
   steps:[`בלי שעון ובלי לבבות`,`השאלות מתחילות קלות ונהיות קשות יותר`]},
  prog:{goal:'הנוסחה כתובה מעל המשבצות. השלם את האקורדים כדי שהמהלך יגיע ליעד.',
   steps:[`מצא את הסולם לפי היעד והנוסחה`,`לחץ על קלף – הוא נכנס למקום הריק המסומן`,`בשרשרת: כל אקורד הוא הדומיננטה (או ה-ii–V) של מה שבא אחריו`,`במאסטר: אקורד אחד מסומן – בחר מה התפקיד שלו (V7/ii, Sub V...)`]},
- fill:{goal:'שורת האקורדים של סולם לפי הסדר, מ-I עד VII. חלק מהאקורדים חסרים – וגם הטוניקה.',
-  steps:[`קודם בחר מה הסולם, לפי האקורדים שכן מופיעים – הטוניקה תיכנס למקומה`,`לחץ על קלף – הוא נכנס למקום הריק המסומן`,`לחיצה על אקורד ששמת מחזירה אותו`,`כשהכל מלא – לחץ "בדוק"`]},
+ fill:{goal:'שורת האקורדים של סולם לפי הסדר, מ-I עד VII. חלק מהאקורדים חסרים. מבינוני והלאה חסרה גם הטוניקה.',
+  steps:[`קודם בחר מה הסולם, לפי האקורדים שכן מופיעים`,`לחץ על קלף – הוא נכנס למקום הריק המסומן`,`לחיצה על אקורד ששמת מחזירה אותו`,`כשהכל מלא – לחץ "בדוק"`]},
 };
 if(EN)Object.assign(RULES,{
  scale:{goal:'You see the 7 notes of a scale, sorted from C. Which scale do they belong to?',steps:['Look at the sharps and flats – they give the scale away','Choose your answer']},
@@ -641,7 +695,7 @@ if(EN)Object.assign(RULES,{
  w_ct:{goal:'10 questions on chord tones: which note is the 3rd, 5th or 7th, and which role a note has in the chord.',steps:['No timer and no hearts','Watch the spelling: every chord note gets its own letter','The questions start easy and get harder']},
  w_sig:{goal:'10 questions on key signatures: how many sharps or flats, which key, and which is the relative.',steps:['No timer and no hearts','The questions start easy and get harder']},
  prog:{goal:'The formula is written above the slots. Fill in the chords so the progression reaches its goal.',steps:['Find the key from the goal and the formula','Tap a card – it goes into the highlighted empty slot','In a chain: each chord is the dominant (or the ii–V) of the next one','In Master: one chord is highlighted – choose its role (V7/ii, Sub V...)']},
- fill:{goal:'The row of chords of a key in order, from I to VII. Some chords are missing – the tonic too.',steps:['First choose the key, from the chords that are shown – the tonic snaps into place','Tap a card – it goes into the highlighted empty slot','Tap a chord you placed to take it back','When everything is filled – tap "Check"']}});
+ fill:{goal:'The row of chords of a key in order, from I to VII. Some chords are missing. From Medium on, the tonic is missing too.',steps:['First choose the key, from the chords that are shown','Tap a card – it goes into the highlighted empty slot','Tap a chord you placed to take it back','When everything is filled – tap "Check"']}});
 function showRules(g,onClose){
   const r=RULES[g.id];
   $('sheet').innerHTML=`<h3>${g.ic} ${g.name}</h3><div class="rules">
@@ -651,9 +705,10 @@ function showRules(g,onClose){
    <div><b>⭐</b>${T('כוכבים לפי אחוז ההצלחה','Stars by success rate')}</div><div><b>💡</b>${T('טעית? יופיע הסבר','Wrong? You get an explanation')}</div></div>`:''}
    ${g.lv?`<h4>${T('הדרגות','Levels')}</h4>
    <table>${S.levels.map((n,l)=>`<tr><td>${n}</td><td>${bd(g.lv[l])}</td></tr>`).join('')}</table>`:''}
-  </div>${onClose?`<div class="row-btns" style="margin-top:22px"><button class="bigbtn ghost" id="rulesBack">${BACK}</button><button class="bigbtn" id="rulesOk">${T('יאללה, מתחילים!',"Let's go!")}</button></div>`:`<button class="bigbtn" id="rulesOk">${T('הבנתי','Got it')}</button>`}`;
+  </div>${onClose?`<div class="row-btns" style="margin-top:22px"><button class="bigbtn ghost" id="rulesBack">${BACK}</button><button class="bigbtn" id="rulesOk">${T('יאללה, מתחילים!',"Let's go!")}</button></div>`:`<div class="row-btns" style="margin-top:22px">${LESSONS[g.id]?`<button class="bigbtn alt" id="rulesLearn">${T('תחנת לימוד','Learning station')}</button>`:''}<button class="bigbtn" id="rulesOk">${T('הבנתי','Got it')}</button></div>`}`;
   $('veil').classList.add('on');
   $('rulesOk').onclick=()=>{sfx('tap');$('veil').classList.remove('on');if(onClose)onClose()};
+  if($('rulesLearn'))$('rulesLearn').onclick=()=>{sfx('tap');$('veil').classList.remove('on');const b=()=>openLevels(g);learn(g.id,b,b,true)};
   if($('rulesBack'))$('rulesBack').onclick=()=>{sfx('tap');$('veil').classList.remove('on');delete st.seen[g.id];save()};
 }
 $('helpLv').onclick=()=>{sfx('tap');showRules(curG)};
@@ -662,7 +717,7 @@ function openLevels(g){
   curG=g;$('lvIcon').textContent=g.ic;$('lvIcon').style.background=g.col;$('lvTitle').textContent=g.name;
   $('levels').innerHTML=S.levels.map((n,l)=>{const u=unlocked(g.id,l),s=starsOf(g.id,l);
     return `<button class="l${u?'':' locked'}" style="background:${LVCOL[l]};animation:pop .4s ${l*.08}s both" data-l="${l}"><div class="num">${l+1}</div><div><b>${n}</b><small>${bd(g.lv[l])}</small></div><span class="st">${u?'★'.repeat(s)+'☆'.repeat(3-s):'🔒'}</span></button>`}).join('');
-  document.querySelectorAll('#levels .l').forEach(b=>b.onclick=()=>{const l=+b.dataset.l;if(!unlocked(g.id,l)){sfx('bad');toast(T('צריך 2 כוכבים בדרגה הקודמת','You need 2 stars on the previous level'));return}sfx('tap');startGame(g,l)});
+  document.querySelectorAll('#levels .l').forEach(b=>b.onclick=()=>{const l=+b.dataset.l;if(!unlocked(g.id,l)){sfx('bad');toast(T('צריך 2 כוכבים בדרגה הקודמת','You need 2 stars on the previous level'));return}sfx('tap');enterGame(g,l)});
   show('levels');
 }
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{sfx('tap');if(b.dataset.go==='home'){renderHome();show('home')}});
@@ -690,7 +745,7 @@ function endRound(){if(R){stopTimer();R.dead=true}}
 function startGame(g,l){
   endRound();
   curG=g;curL=l;$('hearts').style.visibility='';
-  R={g,l,q:0,correct:0,hearts:3,score:0,combo:0,used:new Set(),total:ROUND,busy:false,timer:null};
+  R={g,l,q:0,correct:0,hearts:3,score:0,combo:0,used:new Set(),pf:new Set(),total:ROUND,busy:false,timer:null};
   renderHearts();$('score').textContent='⭐ 0';nextQ();show('play');
 }
 function renderHearts(lost){
@@ -741,7 +796,7 @@ $('quitBtn').onclick=()=>{endRound();sfx('tap');if(R&&R.warm){$('hearts').style.
 function finish(){
   stopTimer();$('prog').style.width='100%';
   const out=R.hearts<=0;
-  const pct=R.correct/R.total;const stars=out?0:pct>=1?3:pct>=.8?2:pct>=.6?1:0;
+  const pct=R.correct/R.total;const stars=pct>=1?3:pct>=.8?2:pct>=.6?1:0;
   const key=R.g.id+R.l,prev=st.stars[key]||0;
   const wasLocked=R.l<MAXL&&!reallyUnlocked(R.g.id,R.l+1);
   if(stars>prev)st.stars[key]=stars;
@@ -912,7 +967,7 @@ function genFill(l,used){
   const target=pickFresh(poolFor('fill',l),used);
   const set=diatonic(target,seventh,jazz);
   const nMiss=[3,4,4,5,5][l];
-  const missing=[0,...shuffle([1,2,3,4,5,6]).slice(0,nMiss-1)].sort();
+  const missing=(l===0?shuffle([1,2,3,4,5,6]).slice(0,nMiss):[0,...shuffle([1,2,3,4,5,6]).slice(0,nMiss-1)]).sort(); // v1.40: on easy the tonic is shown
   const syms=set.map(c=>c.sym);
   // no decoys for the tonic (the key is already chosen) and none on the tonic's letter
   let wrong=[];missing.filter(d=>d!==0).forEach(d=>wrong=wrong.concat(wrongChords(set[d],seventh,syms)));
@@ -992,7 +1047,7 @@ function genFill(l,used){
   }
   function keyWhy(k){
     const given=set.map((c,d)=>({c,d})).filter(o=>!missing.includes(o.d));
-    let h=`<p>${T('התשובה','Answer')}: <span class="tag2">${keyLabel(target)}</span></p><p>${EN?`The first empty slot is the tonic (${roman(0,set[0])}). You find it from the chords that are shown:`:`המקום הריק הראשון הוא הטוניקה (${roman(0,set[0])}). מגלים אותה לפי האקורדים שכן מופיעים:`}</p>`;
+    let h=`<p>${T('התשובה','Answer')}: <span class="tag2">${keyLabel(target)}</span></p><p>${l===0?T('האקורד הראשון בשורה הוא הטוניקה (I):','The first chord in the row is the tonic (I):'):EN?`The first empty slot is the tonic (${roman(0,set[0])}). You find it from the chords that are shown:`:`המקום הריק הראשון הוא הטוניקה (${roman(0,set[0])}). מגלים אותה לפי האקורדים שכן מופיעים:`}</p>`;
     h+=`<div class="note-row">${given.map(o=>`<span class="g">${o.c.sym} = ${roman(o.d,o.c)}</span>`).join('')}</div>`;
     if(k){const ks=diatonic(k,seventh,jazz);const o=given.find(o=>!chordIn(o.c,ks));if(o)h+=EN?`<p>${L(o.c.sym)} doesn't belong to ${keyLabel(k)}.</p>`:`<p>${L(o.c.sym)} לא שייך ל-${keyLabel(k)}.</p>`}
     return h;
@@ -1193,9 +1248,11 @@ function parentLineOf(q){
 }
 function genMode(l,used){
   if(l===4)return genChordScale(used);
-  const allowed=l<=1?CH_TYPES:l===2?CH_TYPES.concat(['HM','MM']):CH_TYPES.concat(['HM','MM','HM5','MM5']);
+  // v1.40: easy starts with major, minor, Mixolydian and Dorian; then the other three; then all seven
+  const M0=['m0','m5','m4','m1'],fresh=l===0&&R.q<7?(R.q<4?M0:['m3','m2','m6']):null;
+  const allowed=l===0&&R.q<4?M0:l<=1?CH_TYPES:l===2?CH_TYPES.concat(['HM','MM']):CH_TYPES.concat(['HM','MM','HM5','MM5']);
   let pool=modeAll().filter(x=>allowed.includes(x.type));
-  if(l===0)pool=pool.filter(x=>nName(x.t)==='C');
+  if(l===0)pool=pool.filter(x=>nName(x.t)==='C'&&(!fresh||fresh.includes(x.type)));
   const q=pickFresh(pool,used);
   const notes=scaleOf(q.t,q.type);
   const others=withPartner(q.type,nearTypes(q.t,q.type,allowed,l===0?2:3),allowed);
@@ -1213,7 +1270,8 @@ function genMode(l,used){
 // Master: chord -> scale, following the book's chord-scale tables
 function genChordScale(used,tries=0){
   const ALLT=CH_TYPES.concat(['HM','MM','HM5','MM5']);
-  const kinds=['dia','dia','iiVI','v7ii','v7v','v7iv','minH','minM'];
+  // v1.40: chords of the key first, then V7/x, then everything
+  const kinds=R.q<4?['dia','dia','iiVI']:R.q<7?['v7ii','v7v','v7iv']:['dia','dia','iiVI','v7ii','v7v','v7iv','minH','minM'];
   let kind=pick(kinds),key,prog,hi,ty,why;
   if(kind.startsWith('min')){
     const H=kind==='minH';key=mkKey(pick(MINOR_TONICS),'minor');
@@ -1272,8 +1330,9 @@ function genProg(l,used){
   let key,seq,labels,why;
   const useMinor=l===2&&Math.random()<.55;
   if(l<=2&&!useMinor){
-    key=pickFresh(ALL_MAJORS,used);const set=diatonic(key,false,false);
-    const f=pick(l===0?MAJ_F0:MAJ_F0.concat(MAJ_F1,MAJ_F1));
+    key=pickFresh(l===0?poolFor('prog',0):ALL_MAJORS,used);const set=diatonic(key,false,false);
+    // v1.40: easy = up to 3 sharps/flats; the same key may come back, but not with the same formula
+    const fs=(l===0?MAJ_F0:MAJ_F0.concat(MAJ_F1,MAJ_F1)).filter(x=>!R.pf.has(key.id+x)),f=pick(fs.length?fs:MAJ_F0);R.pf.add(key.id+f);
     seq=f.map(d=>({...set[d],deg:d}));labels=f.map(d=>roman(d,set[d]));
     why=seq.map((c,i)=>`${labels[i]} = ${c.sym}`);
   } else if(useMinor){
@@ -1383,14 +1442,16 @@ function domRole(c,nx,set){
 }
 // Master: the key is hidden, one dominant is highlighted – what is its role?
 function genProgMaster(used){
+  // v1.40: 0 = short, key shown, no Sub V · 1 = short, key shown, with Sub V · 2 = everything, key hidden
+  const g=R.q<4?0:R.q<7?1:2,okRole=x=>g===2||x!=='דומיננטה מורחבת'&&(g===1||!x.startsWith('Sub V'));
   let key,seq,set,hi,role,tries=0;
   const bad_=c=>!okRoot(c.root)||c.notes.some(n=>Math.abs(n.a)>1);
   while(true){tries++;
     key=pick(ALL_MAJORS);set=diatonic(key,false,false);const V7=chordOf(upFifth(set[0].root),'dom7');
     const dom=r=>chordOf(r,'dom7');
     seq=[{...set[0]}];
-    while(seq.length<8){
-      const r=Math.random();const x=pick([1,2,3,4,5]);const X=set[x];
+    while(seq.length<(g===2?8:2)){
+      const r=g===2?Math.random():g===1?(Math.random()<.65?.3:.1):(Math.random()<.7?.1:.8);const x=pick([1,2,3,4,5]);const X=set[x];
       if(r<.22)seq.push(dom(upFifth(X.root)),{...X});                                   // V7/x → x
       else if(r<.42)seq.push(dom(upHalf(pick([set[0],X]).root)),{...X});                // Sub V (fixed below)
       else if(r<.62)seq.push(dom(upFifth(upFifth(X.root))),dom(upFifth(X.root)),{...X}); // extended dominants
@@ -1402,28 +1463,29 @@ function genProgMaster(used){
     for(let k=0;k<seq.length-1;k++){const c=seq[k];if(c.q==='dom7'){const d=((pc(c.root)-pc(seq[k+1].root))%12+12)%12;if(d!==7&&d!==1&&!(d===10&&seq[k+1].sym===set[5].sym)){seq.splice(k,1);k--}}}
     if(seq[seq.length-1].sym!==set[0].sym)seq.push(V7,{...set[0]});
     for(let k=1;k<seq.length;k++)if(seq[k].sym===seq[k-1].sym){seq.splice(k,1);k--}
-    if(seq.length>10||seq.some(bad_))continue;
-    const cand=seq.map((c,k)=>c.q==='dom7'&&k<seq.length-1?k:-1).filter(k=>k>=0&&domRole(seq[k],seq[k+1],set));
+    if(seq.length>(g===2?10:5)||seq.some(bad_))continue;
+    const cand=seq.map((c,k)=>c.q==='dom7'&&k<seq.length-1?k:-1).filter(k=>{const d=k>=0&&domRole(seq[k],seq[k+1],set);return d&&okRole(d)});
     if(!cand.length)continue;
+    if(g===1&&!cand.some(k=>domRole(seq[k],seq[k+1],set).startsWith('Sub V'))&&tries%3)continue;
     // prefer the interesting roles over a plain V7 → I
     const rich=cand.filter(k=>domRole(seq[k],seq[k+1],set)!=='V7 – נפתר לטוניקה');
     hi=pick(rich.length?rich:cand);role=domRole(seq[hi],seq[hi+1],set);
     if(!used.has(key.id+role)||tries>60)break;
   }
   used.add(key.id+role);
-  const ALLR=['V7 – נפתר לטוניקה','V7 – קדנצה מטעה','דומיננטה מורחבת','V7/ii','V7/iii','V7/IV','V7/V','V7/vi','Sub V של I','Sub V של ii','Sub V של iii','Sub V של IV','Sub V של V','Sub V של vi'];
+  const ALLR=['V7 – נפתר לטוניקה','V7 – קדנצה מטעה','דומיננטה מורחבת','V7/ii','V7/iii','V7/IV','V7/V','V7/vi','Sub V של I','Sub V של ii','Sub V של iii','Sub V של IV','Sub V של V','Sub V של vi'].filter(okRole);
   const tgt=role.includes('/')||role.includes(' של ')?role.split(/\/| של /).pop():null;
   let near=ALLR.filter(r=>r!==role&&tgt&&r.split(/\/| של /).pop()===tgt);
   // v1.39: D7 → G7 in C is also V7/V, so the V7/x of the next chord's degree is never offered next to 'extended'
   const ext=role==='דומיננטה מורחבת',nr=pc(seq[hi+1].root),twinR=ext?'V7/'+roman(set.findIndex(x=>pc(x.root)===nr),set.find(x=>pc(x.root)===nr)||set[0]):null;
   if(ext)near=ALLR.filter(r=>r.startsWith('V7/')&&r!==twinR);
-  if(role.startsWith('V7 –'))near=['V7 – נפתר לטוניקה','V7 – קדנצה מטעה','Sub V של I'].filter(r=>r!==role);
+  if(role.startsWith('V7 –'))near=['V7 – נפתר לטוניקה','V7 – קדנצה מטעה','Sub V של I'].filter(r=>r!==role&&okRole(r));
   const rest=shuffle(ALLR.filter(r=>r!==role&&r!==twinR&&!near.includes(r)));
   const opts=shuffle([role,...shuffle(near).slice(0,2),...rest].slice(0,4));
   const items=opts.map(r=>({id:'r'+ALLR.indexOf(r),html:roleHTML(r),raw:true}));
-  return {id:key.id+role,time:20,
+  return {id:key.id+role,time:g?20:0,
    render(stage){
-    stage.innerHTML=`<div class="q">${T('מה התפקיד?',"What's its role?")}</div><div class="hint">${T('של האקורד המסומן – הסולם לא כתוב','Of the highlighted chord – the key is not shown')}</div>
+    stage.innerHTML=`<div class="q">${T('מה התפקיד?',"What's its role?")}</div><div class="hint">${g<2?`${T('של האקורד המסומן, בסולם','Of the highlighted chord, in')} ${keyLabel(key)}`:T('של האקורד המסומן – הסולם לא כתוב','Of the highlighted chord – the key is not shown')}</div>
     <div class="chords prog pmaster">${seq.map((c,k)=>`<span class="cg"><button class="ch${k===hi?' hl':''}" data-i="${k}">${c.sym}</button>${k<seq.length-1?'<span class="arr">›</span>':''}</span>`).join('')}</div>`;
     stage.querySelectorAll('.ch').forEach(b=>b.onclick=()=>hear(seq[+b.dataset.i]));
     choiceBtns(stage,items,'r'+ALLR.indexOf(role),(ok,b)=>ok?good(b):bad(b,why()));
@@ -1482,7 +1544,7 @@ function genChord(l,used){
   const SEV=['maj7','m7','dom7','hdim','dim7','mmaj7','augmaj7'];
   // very hard: half the questions are inversions · master: big chords now and then, inversions sometimes
   const big=l===4&&Math.random()<.3,invQ=(l===3&&Math.random()<.5)||(l===4&&Math.random()<.35);
-  const quals=l===3&&invQ&&Math.random()<.3?['maj','min','dim','aug']:[['maj','min'],['maj','min','dim','aug'],SEV,SEV,Object.keys(big?TENS_BIG:TENS)][l];
+  const quals=l===3&&invQ&&Math.random()<.3?['maj','min','dim','aug']:[['maj','min'],['maj','min','dim','aug'],R.q<4?SEV.slice(0,3):R.q<7?SEV.slice(3,5):SEV,SEV,Object.keys(big?TENS_BIG:TENS)][l];
   let ch,tries=0;
   while(true){tries++;const r=pick(l===0?CH_ROOTS.filter(x=>x.length===1):CH_ROOTS.filter(x=>x!=='Gb'));const q=pick(quals);
     let c=l===4?tensionChord(parseNote(r),q):chordOf(parseNote(r),q);
@@ -1554,8 +1616,9 @@ function startWarm(topic){
   R={g:WARM_G,l:0,q:0,correct:0,hearts:99,score:0,combo:0,used:new Set(),total:10,busy:false,timer:null,warm:true,topic,order,tok:{iv:0,acc:0,sig:0,ct:0}};
   $('hearts').style.visibility='hidden';$('score').textContent='⭐ 0';nextQ();show('play');
 }
+const WARM_HARD={iv:['chord',1],acc:['scale',1],sig:['scale',2],ct:['chord',2]}; // v1.40
 function genWarm(l,used){
-  const tier=R.q<3?0:R.q<7?1:2,topic=R.order[R.q];
+  const topic=R.order[R.q],tier=R.q<3?0:R.q<7||!unlocked(...WARM_HARD[topic])?1:2;
   const q=topic==='iv'?warmIv(tier,used):topic==='acc'?warmAcc(tier,used):topic==='ct'?warmCt(tier,used):warmSig(tier,used);
   q.topic=topic;return q;
 }
@@ -1687,13 +1750,166 @@ function warmFinish(){
   show('result');if(R.correct>=7)setTimeout(()=>{if(!$('s-result').classList.contains('on'))return;sfx('win');rain(R.correct>=9?200:100)},300);
 }
 
+// ===== v1.40: learning stations (listen, see, try once – no hearts, no timer) =====
+// note mark 'Eb4:a:3' = note : colour (a accent, g green, f faint) : label under it
+const instOf=()=>st.inst==='piano'?'piano':'guitar';
+const PNO=()=>instOf()==='piano';
+const lNote=s=>{const [n,k='',sub='']=s.split(':');const o=+n.slice(-1),p=parseNote(n.slice(0,-1));return {n:p,m:12*(o+1)+PCS[p.l]+p.a,k,sub}};
+const symCh=s=>{const [,r,q]=s.match(/^([A-G][#b]?)(.*)$/);return chordOf(parseNote(r),{'':'maj',m:'min',dim:'dim'}[q])};
+const rich=t=>t.replace(/([^\s{}]*-)?\{([^}]+)\}([.,:?)]*)/g,(_,a,x,z)=>`<span class="nb">${a||''}${L(x)}${z}</span>`); // a prefix or a full stop never drops to another line
+const FAM=(k,hl=[])=>diatonic(mkKey(k,'major'),false,false).map((c,d)=>({c,lab:roman(d,c),hl:hl.includes(d)}));
+const LESSONS={
+ abc:{name:T('שבע אותיות','Seven letters'),ic:'🔤',steps:()=>[
+  {t:T('לכל תו יש שם של אות. אחרי {B} חוזרים ל-{C}.','Every note has a letter name. After {B} we are back at {C}.'),m:'C4:a D4 E4 F4 G4 A4 B4 C5:a',seq:1},
+  {t:PNO()?T('חצי טון הוא הצעד הכי קטן: הקליד הצמוד, לבן או שחור. {♯} עולה חצי טון, {♭} יורד חצי טון.','A half step is the smallest step: the very next key, white or black. {♯} goes up a half step, {♭} goes down.')
+    :T('חצי טון הוא הצעד הכי קטן: סריג אחד. {♯} עולה חצי טון, {♭} יורד חצי טון.','A half step is the smallest step: one fret. {♯} goes up a half step, {♭} goes down.'),m:'F4 F#4:a Bb4:a B4',seq:1},
+  {t:T('בין {E} ל-{F} ובין {B} ל-{C} יש רק חצי טון. לחץ על {E}.','{E}–{F} and {B}–{C} are only a half step apart. Tap {E}.'),m:'C4 D4 F4',lo:60,hi:67,tap:'E4',hint:T('חצי טון מתחת ל-{F}','A half step below {F}')}]},
+ w_iv:{steps:()=>[
+  {t:T('מרווח הוא המרחק בין שני תווים. סופרים אותיות: {C D E} הן שלוש, ולכן טרצה.','An interval is the distance between two notes. Count letters: {C D E} is three, so it is a 3rd.'),m:'C4:a:1 D4:f:2 E4:a:3',play:['C4','E4']},
+  {t:T('בסולם מז\'ור, 4, 5 ו-8 נקראים "זכים". כל השאר "גדולים".','In a major scale the 4th, 5th and octave are "perfect". The rest are "major".'),m:'C4:a:1 D4::2 E4::3 F4:g:4 G4:g:5 A4::6 B4::7 C5:g:8',seq:1,
+   tags:T('2 סקונדה|3 טרצה|4 קוורטה|5 קווינטה|6 סקסטה|7 ספטימה|8 אוקטבה','2nd|3rd|4th|5th|6th|7th|8 = octave')},
+  {t:T('גדולה פחות חצי טון = קטנה. טרצה גדולה: 4 חצאי טונים. טרצה קטנה: 3.','Major minus a half step = minor. Major 3rd: 4 half steps. Minor 3rd: 3.'),m:'C4:a Eb4:g:3 E4::4',play:['C4','E4','C4','Eb4']},
+  {t:T('לחץ על הטרצה הקטנה מעל {D}.','Tap the minor 3rd above {D}.'),m:'D4:a',lo:62,hi:69,tap:'F4',hint:T('שלוש אותיות, {D E F}, ו-3 חצאי טונים','Three letters, {D E F}, and 3 half steps')}]},
+ w_acc:{steps:()=>[
+  {t:T('לכל סולם סימנים קבועים. ב-{G} מז\'ור כל {F} הוא {F♯}.','Every key has fixed sharps or flats. In {G} major every {F} is {F♯}.'),m:'G3:a A3 B3 C4 D4 E4 F#4:g G4:a',seq:1},
+  {t:T('הסדר קבוע. סולם עם 2 דיאזים מקבל את שני הראשונים.','The order is fixed. A key with 2 sharps takes the first two.'),tags:T('דיאזים','Sharps')+': {F♯ C♯ G♯ D♯ A♯ E♯}|'+T('במולים','Flats')+': {B♭ E♭ A♭ D♭ G♭ C♭}'},
+  {t:T('ב-{D} מז\'ור יש שני דיאזים: {F♯} ו-{C♯}. לחץ על {C♯}.','{D} major has two sharps: {F♯} and {C♯}. Tap {C♯}.'),m:'A3 B3 D4:a',lo:56,hi:63,tap:'C#4',hint:T('חצי טון מתחת ל-{D}','A half step below {D}')}]},
+ w_sig:{steps:()=>[
+  {t:T('קווינטה למעלה מוסיפה דיאז. קווינטה למטה מוסיפה במול. זה מעגל הקווינטות.','A fifth up adds a sharp. A fifth down adds a flat. This is the circle of fifths.'),cof:1},
+  {t:T('לכל מז\'ור יש מינור מקביל עם אותם סימנים: 3 חצאי טונים מתחת לטוניקה, התו הראשון של הסולם.','Every major key has a relative minor with the same signature: 3 half steps below the tonic, the first note of the key.'),m:'A3:g:'+T('מינור','minor')+' C4:a:'+T('מז\'ור','major'),lo:56,hi:63,seq:1},
+  {t:T('לחץ על הטוניקה של המינור המקביל ל-{F} מז\'ור.','Tap the tonic of the relative minor of {F} major.'),m:'F4:a',lo:60,hi:67,tap:'D4',hint:T('3 חצאי טונים מתחת ל-{F}','3 half steps below {F}')}]},
+ w_ct:{steps:()=>[
+  {t:T('אקורד בנוי מקומות: שורש (1), טרצה (3), קווינטה (5). בספטאקורד יש גם ספטימה (7).','A chord is built in floors: root (1), 3rd, 5th. A 7th chord also has a 7th.'),m:'C4:a:1 E4::3 G4::5',chord:1},
+  {t:T('הטרצה קובעת: {E} נותן {C} מז\'ור, {E♭} נותן {C} מינור.','The 3rd decides: {E} makes {C} major, {E♭} makes {C} minor.'),m:'C4:a:1 Eb4:g:3 G4::5',chord:1},
+  {t:T('{Dm}: יש שורש וקווינטה. לחץ על הטרצה.','{Dm}: you have the root and the 5th. Tap the 3rd.'),m:'D4:a:1 A4::5',lo:62,hi:69,tap:'F4',chordAfter:'Dm',hint:T('מינור: 3 חצאי טונים מעל {D}','Minor: 3 half steps above {D}')}]},
+ chord:{steps:()=>[
+  {t:T('אקורד מז\'ור: 4 חצאי טונים, ואז 3. {C} = {C E G}.','Major chord: 4 half steps, then 3. {C} = {C E G}.'),m:'C4:a:1 E4::3 G4::5',chord:1},
+  {t:T('אקורד מינור, m קטנה: 3 חצאי טונים, ואז 4. {Cm} = {C E♭ G}.','Minor chord, a small m: 3 half steps, then 4. {Cm} = {C E♭ G}.'),m:'C4:a:1 Eb4:g:3 G4::5',chord:1},
+  {t:T('מדלגים תמיד על אות אחת: {D F A}. לכן ב-{D} כותבים {F♯} ולא {G♭}.','Always skip one letter: {D F A}. So in {D} we write {F♯}, not {G♭}.'),m:'D4:a:1 F#4:g:3 A4::5',chord:1},
+  {t:T('בנה את {F}: חסרה הטרצה. לחץ עליה.','Build {F}: the 3rd is missing. Tap it.'),m:'F4:a:1 C5::5',lo:65,hi:72,tap:'A4',chordAfter:'F',hint:T('מז\'ור: 4 חצאי טונים מעל {F}','Major: 4 half steps above {F}')}]},
+ scale:{steps:()=>[
+  {t:T('סולם מז\'ור מתחיל בטוניקה, הבית שלו. הצעדים תמיד זהים: טון = 2 חצאי טונים.','A major scale starts on the tonic, its home. The steps are always the same: a whole step = 2 half steps.'),m:'C4:a D4 E4 F4 G4 A4 B4 C5:a',seq:1,tags:T('טון · טון · חצי · טון · טון · טון · חצי','whole · whole · half · whole · whole · whole · half')},
+  {t:T('מ-{F} צריך {B♭} כדי לשמור על הצעדים. לכן הסימנים מגלים את הסולם.','From {F} you need {B♭} to keep the steps. That is why sharps and flats give the key away.'),m:'F4:a G4 A4 Bb4:g C5 D5 E5 F5:a',seq:1},
+  {t:T('סופרים סימנים ויודעים את הסולם:','Count the sharps or flats and you know the key:'),tags:'{0 = C}|{1♯ = G}|{2♯ = D}|{3♯ = A}|{1♭ = F}|{2♭ = B♭}|{3♭ = E♭}'},
+  {t:T('השלם את {F} מז\'ור: מה בא אחרי {A}?','Complete {F} major: what comes after {A}?'),m:'F4:a G4 A4 C5',lo:65,hi:72,tap:'Bb4',hint:T('הצעד השלישי הוא חצי טון','The third step is a half step')}]},
+ deg:{steps:()=>[
+  {t:T('הטוניקה היא {I}, הבית. סופרים ממנה למעלה.','The tonic is {I}, home. Count up from it.'),m:'C4:a:I D4::II E4::III F4::IV G4::V A4::VI B4::VII',seq:1},
+  {t:T('על כל תו בונים אקורד. אות גדולה = מז\'ור, קטנה = מינור, {°} = מוקטן. לחץ כדי לשמוע.','Build a chord on every note. Upper case = major, lower case = minor, {°} = diminished. Tap to hear.'),row:FAM('C')},
+  {t:T('ב-{G} מז\'ור, מי האקורד {V}?','In {G} major, which chord is {V}?'),pick:['C','D','Em'],ok:'D',hint:T('סופרים מ-{G}: {G A B C D}','Count from {G}: {G A B C D}')}]},
+ key:{steps:()=>[
+  {t:T('בכל סולם גרים 7 אקורדים. אלה של {C} מז\'ור.','Seven chords live in every key. These live in {C} major.'),row:FAM('C')},
+  {t:T('ל-{F} מז\'ור יש {B♭} במקום {B}, ולכן חלק מהאקורדים אחרים: {Gm} ולא {G}.','{F} major has {B♭} instead of {B}, so some chords change: {Gm}, not {G}.'),row:FAM('F',[1,3,6]),m:'F4:a G4 A4 Bb4:g C5'},
+  {t:T('מי שייך ל-{G} מז\'ור אבל לא ל-{C} מז\'ור?','Which one belongs to {G} major but not to {C} major?'),pick:['Em','D','C'],ok:'D',hint:T('חפש אקורד עם {F♯}','Look for a chord with {F♯}')}]},
+ odd:{steps:()=>[
+  {t:T('אקורד שייך לסולם רק אם כל הצלילים שלו בסולם. {Dm} שייך ל-{C} מז\'ור.','A chord belongs to a key only if all its notes are in it. {Dm} belongs to {C} major.'),m:'C4:f D4:g E4:f F4:g G4:f A4:g B4:f',play:'Dm'},
+  {t:T('ב-{D} יש {F♯}, שלא נמצא ב-{C} מז\'ור. הוא הזר.','{D} has {F♯}, which is not in {C} major. It is the odd one.'),m:'D4:g F#4:a A4:g',chord:1},
+  {t:T('בסולם {F} מז\'ור, מי הזר?','In {F} major, who is the odd one?'),pick:['Gm','B♭','G','C'],ok:'G',hint:T('ב-{F} מז\'ור יש {B♭}, לא {B}','{F} major has {B♭}, not {B}')}]},
+ fill:{steps:()=>[
+  {t:T('בכל סולם מז\'ור הסדר זהה: שלושה מז\'וריים ({I IV V}), שלושה מינוריים ואחד מוקטן.','Every major key has the same order: three major ({I IV V}), three minor and one diminished.'),row:FAM('C',[0,3,4])},
+  {t:T('שני אקורדים מז\'וריים צמודים הם {IV} ו-{V}. ככה מוצאים את הסולם.','Two major chords side by side are {IV} and {V}. That is how you find the key.'),row:FAM('G',[3,4])},
+  {t:T('ב-{D} מז\'ור, מי חסר ב-{IV}?','In {D} major, who is missing at {IV}?'),row:FAM('D').map((o,d)=>d===3?{lab:o.lab,q:1}:o),pick:['Gm','G','G♯m'],ok:'G',hint:T('{IV} תמיד מז\'ורי, והתו הוא {G}','{IV} is always major, and the note is {G}')}]},
+ prog:{steps:()=>[
+  {t:T('{V} רוצה לחזור הביתה ל-{I}: ב-{G} יש {B}, חצי טון מתחת ל-{C}.','{V} wants to go home to {I}: {G} has {B}, a half step below {C}.'),m:'B3:g C4:a',lo:56,hi:63,row:[{c:symCh('G'),lab:'V',hl:1},{c:symCh('C'),lab:'I'}],play:'row'},
+  {t:T('לפני {V} מגיעים בדרך כלל {IV} או {ii}.','Before {V} you usually find {IV} or {ii}.'),row:[{c:symCh('F'),lab:'IV'},{c:symCh('G'),lab:'V'},{c:symCh('C'),lab:'I',hl:1}],row2:[{c:symCh('Dm'),lab:'ii'},{c:symCh('G'),lab:'V'},{c:symCh('C'),lab:'I',hl:1}],play:'row'},
+  {t:T('{IV–V–I} ב-{G} מז\'ור. מי ה-{IV}?','{IV–V–I} in {G} major. Which chord is {IV}?'),row:[{lab:'IV',q:1},{c:symCh('D'),lab:'V'},{c:symCh('G'),lab:'I',hl:1}],pick:['Am','C','F'],ok:'C',hint:T('סופרים מ-{G}: {G A B C}','Count from {G}: {G A B C}')}]},
+ mode:{steps:()=>[
+  {t:T('מודוס הוא סולם עם צבע משלו. קח {C} מז\'ור, הורד את ה-7 חצי טון, וקיבלת מיקסולידי.','A mode is a scale with its own colour. Take {C} major, lower the 7th a half step, and you get Mixolydian.'),m:'C4:a D4 E4 F4 G4 A4 Bb4:g:♭7 C5:a',seq:1},
+  {t:T('קח {C} מינור, העלה את ה-6 חצי טון, וקיבלת דורי.','Take {C} minor, raise the 6th a half step, and you get Dorian.'),m:'C4:a D4 Eb4 F4 G4 A4:g:6 Bb4 C5:a',seq:1},
+  {t:T('לכל מודוס סימן היכר. לחץ כדי לשמוע מ-{C}.','Every mode has its own mark. Tap to hear it from {C}.'),modes:1},
+  {t:T('הפוך את {C} מז\'ור למיקסולידי: לחץ על ה-7 הנמוכה.','Turn {C} major into Mixolydian: tap the lowered 7th.'),m:'F4 G4 A4 C5:a',lo:65,hi:72,tap:'Bb4',hint:T('חצי טון מתחת ל-{B}, טון מתחת ל-{C}','A half step below {B}, a whole step below {C}')}]},
+};
+Object.keys(LESSONS).forEach(id=>{const g=GAMES.find(x=>x.id===id)||Object.values(WARM_GAMES).find(x=>x.id===id);if(g){LESSONS[id].name=g.name;LESSONS[id].ic=g.ic}});
+let LN=null; // the open station
+const lLater=(fn,ms)=>{const x=LN,k=x&&x.tick;setTimeout(()=>{if(x&&LN===x&&x.tick===k)fn()},ms)};
+// first time only, and never for someone who already earned stars there
+function needLesson(id){return !!LESSONS[id]&&!st.seen['L_'+id]&&(id.startsWith('w_')?!(st.warmT&&st.warmT[id.slice(2)]):!starsOf(id,0))}
+function enterGame(g,l){if(l===0&&needLesson(g.id))learn(g.id,()=>startGame(g,l),()=>openLevels(g));else startGame(g,l)}
+function learn(id,done,back,replay){
+  endRound();LN={id,done,back,replay,i:0,tick:0};
+  LN.make=()=>[...(LN.withInst?[{inst:1}]:[]),...(LN.withAbc?LESSONS.abc.steps().map(s=>({...s,of:'abc'})):[]),...LESSONS[id].steps().map(s=>({...s,of:id}))];
+  LN.withInst=!replay&&!st.seen.inst;LN.withAbc=!replay&&id!=='abc'&&!st.seen.L_abc;
+  drawLesson();show('learn');
+}
+function endLesson(go){const x=LN;LN=null;if(!x)return;if(go==='back'){x.back();return}st.seen['L_'+x.id]=1;if(x.withAbc)st.seen.L_abc=1;save();x.done()}
+$('lnQuit').onclick=()=>{sfx('tap');endLesson('back')};
+$('lnSkip').onclick=()=>{sfx('tap');endLesson('done')};
+function drawLesson(){
+  const all=LN.make(),s=all[LN.i],x=LN;x.tick++;
+  $('lnDots').innerHTML=all.map((_,i)=>`<i class="${i<=x.i?'on':''}"></i>`).join('');
+  $('lnSkip').textContent=x.replay?T('סיום','Done'):T('דלג','Skip');
+  const box=$('lnStage');
+  if(s.inst){
+    box.innerHTML=`<div class="q">${T('על מה מנגנים?','What do you play?')}</div><div class="ans">${[['guitar','🎸',T('גיטרה','Guitar'),'#FFC98B'],['piano','🎹',T('פסנתר','Piano'),'#8EC5FF']].map(([v,ic,n,c])=>`<button class="b inst" data-v="${v}" style="background:${c}"><span>${ic}</span>${n}</button>`).join('')}</div>`;
+    box.querySelectorAll('.b').forEach(b=>b.onclick=()=>{st.inst=b.dataset.v;st.seen.inst=1;save();sfx('ok');next()});return}
+  const L_=LESSONS[s.of],last=x.i===all.length-1,isTry=s.tap||s.pick;
+  const marks=s.m?s.m.split(' ').map(lNote):[];
+  box.innerHTML=`<div class="q">${L_.ic} ${L_.name}</div><p class="ltxt">${rich(s.t)}</p>${s.row?rowHTML(s.row,0):''}${s.row2?rowHTML(s.row2,1):''}<div id="lnInst"></div>
+   ${s.tags?`<div class="ltags">${s.tags.split('|').map(t=>`<span>${rich(t)}</span>`).join('')}</div>`:''}${s.cof?cofHTML():''}${s.modes?`<div class="ltags lmodes">${CH_TYPES.map(k=>`<button data-mode="${k}"><b>${SC[k].n}</b>${bd(SC[k].tip)}</button>`).join('')}</div>`:''}
+   ${s.pick?`<div class="chords">${s.pick.map(c=>`<button class="ch" data-c="${c}">${c}</button>`).join('')}</div>`:''}
+   <p class="lhint" id="lnHint" aria-live="polite"></p><div class="lgo"><button class="playb" id="lnPlay" aria-label="${T('שמע','Listen')}"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="#2B1B3D"/></svg></button><button class="bigbtn" id="lnNext">${last?(x.replay?T('סיימתי','Done'):T('יאללה, מתחילים!',"Let's go!")):T('הלאה ←','Next →')}</button></div>`;
+  box.querySelectorAll('.slots').forEach((el,k)=>{const rw=k?s.row2:s.row;el.querySelectorAll('.sl').forEach((b,i)=>{fitSlot(b);b.onclick=()=>{if(rw[i].c){hear(rw[i].c);sing(b)}}})});
+  if(marks.length)drawInst($('lnInst'),marks,s,isTry&&s.tap?onTap:null);
+  const nx=$('lnNext'),pl=$('lnPlay'),can=marks.length||s.play||s.row;
+  pl.style.display=can?'':'none';nx.style.display=isTry?'none':'';
+  nx.onclick=()=>{sfx('tap');next()};
+  const run=force=>{FORCE=!!force;try{playStep()}finally{FORCE=false}};
+  pl.onclick=()=>{x.tick++;run(true)};
+  if(can&&!isTry)run(false);
+  box.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{FORCE=true;playScale(buildScale('C',b.dataset.mode));FORCE=false;box.querySelectorAll('[data-mode]').forEach(o=>o.classList.toggle('on',o===b))});
+  box.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const c=symCh(b.dataset.c.replace('♯','#').replace('♭','b'));hear(c);
+    if(b.dataset.c===s.ok){b.classList.add('okc');if(s.row){const q=box.querySelector('.sl.e');if(q){q.className='sl fill popin okc';q.innerHTML=cH(c);fitSlot(q)}}win(b)}else if(!x.won){shakeEl(b);hint()}});
+  x.won=false;
+  function rowHTML(rw,k){return `<div class="slots lrow${rw.length<5?' few':''}" data-r="${k}">${rw.map(o=>`<div class="slotw"><span class="rn plab">${o.lab}</span><button class="sl${o.q?' e':o.hl?' fill':''}">${o.q?'?':cH(o.c)}</button></div>`).join('')}</div>`}
+  function hint(){$('lnHint').innerHTML=rich(s.hint)}
+  function win(el){if(x.won)return;x.won=true;const [a,c]=centerOf(el);burst(a,c,35);if(st.sound)lLater(()=>sfx('ok'),350);$('lnHint').innerHTML=pick(S.ok);nx.style.display='';nx.scrollIntoView({block:'nearest'})}
+  function onTap(m,el){const t=lNote(s.tap),mk=marks.find(o=>o.m===m);FORCE=true;tone(mf(m),0,.7,'triangle',.2);
+    if(m===t.m&&!x.won){marks.push({...t,k:'g'});FORCE=false;drawInst($('lnInst'),marks,s,onTap);if(s.chordAfter)lLater(()=>hear(symCh(s.chordAfter)),500);win($('lnInst').querySelector(`[data-m="${m}"]`)||$('lnInst'))}
+    else if(!mk&&!x.won){FORCE=false;shakeEl(el);hint()}FORCE=false}
+  function playStep(){
+    const flash=(m,ms)=>lLater(()=>{const e=$('lnInst').querySelector(`[data-m="${m}"] .d`);if(e){e.classList.remove('sing');void e.offsetWidth;e.classList.add('sing')}},ms);
+    if(s.play==='row'){let i=0;[s.row,s.row2].filter(Boolean).forEach(rw=>{rw.forEach(o=>{if(o.c)playChord(o.c,i*.75);i++});i+=.5});return}
+    if(typeof s.play==='string'){playChord(symCh(s.play));marks.filter(o=>o.k==='g').forEach(o=>flash(o.m,0));return}
+    if(!marks.length){if(s.row)s.row.forEach((o,i)=>{if(o.c)playChord(o.c,i*.5)});return}
+    const ms=Array.isArray(s.play)?s.play.map(n=>lNote(n).m):marks.map(o=>o.m).sort((a,b)=>a-b);
+    if(s.chord){ms.forEach((m,i)=>{tone(mf(m),i*.32,.45,'triangle',.2);flash(m,i*320);tone(mf(m),ms.length*.32+.15,1.3,'triangle',.14)});return}
+    ms.forEach((m,i)=>{tone(mf(m),i*.32,.5,'triangle',.2);flash(m,i*320)});
+  }
+  function sing(b){b.classList.remove('sing');void b.offsetWidth;b.classList.add('sing')}
+  function shakeEl(e){e.animate([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:matchMedia('(prefers-reduced-motion: reduce)').matches?1:260})}
+  function next(){x.tick++;if(x.i>=x.make().length-1){endLesson('done');return}x.i++;drawLesson();toTop()}
+}
+function cofHTML(){const M=['C','G','D','A','E','B','F#','Db','Ab','Eb','Bb','F'],P=(r,a)=>[150+r*Math.sin(a),150-r*Math.cos(a)];
+  return `<svg class="lcof" viewBox="0 0 300 300" role="img" aria-label="${T('מעגל הקווינטות','Circle of fifths')}"><circle cx="150" cy="150" r="118" fill="none" stroke="var(--mut)" stroke-width="3"/>${M.map((k,i)=>{const [x,y]=P(118,i*Math.PI/6),[u,v]=P(72,i*Math.PI/6),n=sigCount(mkKey(k,'major')),sh=i<=6;
+    return `<circle cx="${x}" cy="${y}" r="24" fill="${i===0?'var(--red)':sh?'#FFD23F':'#8EC5FF'}" stroke="var(--ink)" stroke-width="3"/><text x="${x}" y="${y}" style="font-size:20px" fill="#2B1B3D">${nName(parseNote(k))}</text><text x="${u}" y="${v}" style="font-size:16px" fill="var(--txt)">${n?n+(sh?'♯':'♭'):0}</text>`}).join('')}</svg>`}
+// one string or one octave, always low to high from left to right
+function drawInst(box,marks,s,onTap){
+  const ms=marks.map(o=>o.m);let lo=s.lo||Math.min(...ms),hi=s.hi||Math.max(...ms);
+  if(!s.lo&&hi-lo<7){const c=60;lo=Math.min(lo,c);hi=Math.max(hi,lo+7)}
+  const at=m=>marks.find(o=>o.m===m),dot=o=>o?`<span class="d ${o.k}">${nName(o.n)}</span>`:'',tag=onTap?'button':'span';
+  if(PNO()){
+    const W=m=>PCS.includes(m%12);while(!W(lo))lo--;const wh=[];for(let m=lo;wh.length<8;m++)if(W(m))wh.push(m);
+    const w=100/8,sub=o=>o&&o.sub?`<em>${o.sub}</em>`:'';
+    box.innerHTML=`<div class="pno${onTap?' tap':''}">${wh.map(m=>`<${tag} class="wk" data-m="${m}" ${onTap?`aria-label="${T('קליד לבן','White key')} ${wh.indexOf(m)+1}"`:''}>${dot(at(m))}${sub(at(m))}</${tag}>`).join('')}${wh.slice(0,-1).map((m,i)=>W(m+1)?'':`<${tag} class="bk" data-m="${m+1}" style="left:${(i+.5)*w}%;width:${w}%" ${onTap?`aria-label="${T('קליד שחור אחרי לבן','Black key after white')} ${i+1}"`:''}><u></u>${dot(at(m+1))}${sub(at(m+1))}</${tag}>`).join('')}</div>`;
+  }else{
+    const ST=[[1,64,'E'],[2,59,'B'],[3,55,'G'],[4,50,'D'],[5,45,'A'],[6,40,'E']],[sn,op,on]=ST.find(x=>x[1]<=lo),n=hi-lo+1;
+    box.innerHTML=`<div class="gst${onTap?' tap':''}${n>9?' tiny':''}" style="grid-template-columns:repeat(${n},minmax(0,1fr))">${Array.from({length:n},(_,i)=>{const m=lo+i,f=m-op,o=at(m);return `<${tag} class="fr${f===0?' open':''}" data-m="${m}" ${onTap?`aria-label="${T('סריג','Fret')} ${f}"`:''}>${dot(o)}<small>${f}</small>${o&&o.sub?`<em>${o.sub}</em>`:''}</${tag}>`}).join('')}</div><p class="gcap">${T('מיתר','String')} ${sn} (${L(on)}) · ${T('סריג = חצי טון','1 fret = a half step')}</p>`;
+  }
+  if(onTap)box.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>onTap(+b.dataset.m,b));
+}
+function lessonList(){
+  $('sheet').innerHTML=`<h3>${T('תחנות לימוד','Learning stations')}</h3><div class="ans three">${Object.keys(LESSONS).map((id,i)=>`<button class="b" data-l="${id}" style="background:${['#4ECDC4','#FF9F80','#D7B8FF','#8EC5FF'][i%4]}">${LESSONS[id].ic} ${LESSONS[id].name}</button>`).join('')}</div><button class="bigbtn ghost" id="llX">${T('סגור','Close')}</button>`;
+  $('veil').classList.add('on');$('llX').onclick=()=>$('veil').classList.remove('on');
+  const home=()=>{renderHome();show('home')};
+  $('sheet').querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{sfx('tap');$('veil').classList.remove('on');learn(b.dataset.l,home,home,true)});
+}
+
 // ===== v1.34: backup code, homework links =====
 const b64e=t=>btoa(unescape(encodeURIComponent(t))),b64d=t=>decodeURIComponent(escape(atob(t)));
 function backupCode(){const d=Object.assign({},st);delete d.unlockAll;delete d.hw;return 'HQ1-'+b64e(JSON.stringify(d))}
 function readBackup(t){t=(t||'').trim();let d;
   if(/^HQ1-/.test(t))d=JSON.parse(b64d(t.slice(4).replace(/\s+/g,'')));else d=JSON.parse(t);
   if(!d||!d.stars||typeof d.stars!=='object')throw 0;delete d.unlockAll;delete d.hw;delete d.lang;return d}
-function applyBackup(d){st=Object.assign(newDef(),d,{theme:st.theme,sound:st.sound,lang:st.lang});st.seen=Object.assign({},st.seen);save();applyTheme();renderHome();toast(T('ההתקדמות נטענה','Progress loaded'));$('veil').classList.remove('on')}
+function applyBackup(d){st=Object.assign(newDef(),d,{theme:st.theme,sound:st.sound,lang:st.lang,inst:d.inst==='piano'||d.inst==='guitar'?d.inst:st.inst});st.seen=Object.assign({},st.seen);save();applyTheme();renderHome();toast(T('ההתקדמות נטענה','Progress loaded'));$('veil').classList.remove('on')}
 async function shareText(t,title){
   if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({text:t,title});return}catch(e){if(e&&e.name==='AbortError')return}}
   try{await navigator.clipboard.writeText(t);toast(T('הועתק','Copied'))}catch(e){prompt(T('העתק:','Copy:'),t)}}
@@ -1731,14 +1947,14 @@ function hwBar(){const b=$('hwBar');if(!b)return;const h=st.hw;const g=h&&GAMES.
   if(!g){b.hidden=true;return}
   const best=h.best!=null?` · ${'★'.repeat(h.best)}${'☆'.repeat(3-h.best)}`:'';
   b.innerHTML=`<span>📝 ${T('שיעורי בית','Homework')}: ${g.ic} ${g.name} · ${T('דרגה','level')} ${h.l+1}${best}</span><button class="pill" id="hwGo">${T('שחק','Play')}</button><button class="pill icon-btn" id="hwX" aria-label="${T('סגור','Close')}">✕</button>`;b.hidden=false;
-  $('hwGo').onclick=()=>{sfx('tap');curG=g;startGame(g,h.l)};
+  $('hwGo').onclick=()=>{sfx('tap');curG=g;enterGame(g,h.l)};
   $('hwX').onclick=()=>{sfx('tap');delete st.hw;save();hwBar()};}
 function checkHw(){const m=location.hash.match(/^#hw=(\w+)\.(\d)$/);if(!m)return;
   const g=GAMES.find(x=>x.id===m[1]&&!x.soon),l=+m[2]-1;history.replaceState(null,'',location.href.split('#')[0]);
   if(!g||l<0||l>MAXL){toast(T('הקישור לא תקין','Invalid link'));return}
-  endRound();$('veil').classList.remove('on');
+  endRound();LN=null;$('veil').classList.remove('on');
   if(!st.hw||st.hw.g!==g.id||st.hw.l!==l)st.hw={g:g.id,l,at:Date.now()};save();renderHome();show('home');
-  if(!st.seen[g.id]){st.seen[g.id]=1;save();showRules(g,()=>{curG=g;startGame(g,l)})}else{curG=g;startGame(g,l)}}
+  if(!st.seen[g.id]){st.seen[g.id]=1;save();showRules(g,()=>{curG=g;enterGame(g,l)})}else{curG=g;enterGame(g,l)}}
 function hwSummary(){const h=st.hw,g=GAMES.find(x=>x.id===h.g);
   if(EN)return `Road to the Tonic · Homework\n${g.name} (level ${h.l+1} · ${S.levels[h.l]})\n${h.last.c}/${h.last.t} correct · ${'★'.repeat(h.last.s)}${'☆'.repeat(3-h.last.s)}\n${new Date(h.last.at).toLocaleDateString('en-GB')}`;
   return `הדרך אל הטוניקה · שיעורי בית\n${g.name} (דרגה ${h.l+1} · ${S.levels[h.l]})\n${h.last.c}/${h.last.t} נכונות · ${'★'.repeat(h.last.s)}${'☆'.repeat(3-h.last.s)}\n${new Date(h.last.at).toLocaleDateString('he-IL')}`}
@@ -1752,6 +1968,7 @@ $('setBtn').onclick=()=>{sfx('tap');
   <div class="set-row"><span>${T('שפה','Language')}</span><div class="seg" id="lnSeg"><button data-v="he" class="${EN?'':'on'}">עברית</button><button data-v="en" class="${EN?'on':''}">English</button></div></div>
   <div class="set-row"><span>${T('מצב תצוגה','Display')}</span><div class="seg" id="thSeg">${[['auto',T('אוטומטי','Auto')],['light',T('בהיר','Light')],['dark',T('כהה','Dark')]].map(([v,t])=>`<button data-v="${v}" class="${st.theme===v?'on':''}">${t}</button>`).join('')}</div></div>
   <div class="set-row"><span>${T('צלילים','Sounds')}</span><div class="seg" id="sdSeg"><button data-v="1" class="${st.sound?'on':''}">${T('פועל','On')}</button><button data-v="0" class="${!st.sound?'on':''}">${T('כבוי','Off')}</button></div></div>
+  <div class="set-row"><span>${T('כלי נגינה','Instrument')}</span><div class="seg" id="inSeg">${[['guitar',T('גיטרה','Guitar')],['piano',T('פסנתר','Piano')]].map(([v,t])=>`<button data-v="${v}" class="${instOf()===v?'on':''}">${t}</button>`).join('')}</div></div>
   <div class="set-row"><span>${T('קוד גיבוי','Backup code')}</span><span style="display:flex;gap:8px"><button class="pill" id="expB">${T('ייצוא','Export')}</button><button class="pill" id="impB">${T('ייבוא','Import')}</button></span></div>
   <div class="set-row"><span>${T('שיעורי בית לתלמיד','Homework for a student')}</span><button class="pill" id="hwB">${T('יצירת קישור','Create link')}</button></div>
   <div class="set-row"><span>${T('כל הרמות','All levels')}</span><button class="pill" id="lockB">${st.unlockAll?T('🔓 פתוחות','🔓 Unlocked'):T('🔒 נעולות','🔒 Locked')}</button></div>
@@ -1763,6 +1980,7 @@ $('setBtn').onclick=()=>{sfx('tap');
   $('lnSeg').querySelectorAll('button').forEach(b=>b.onclick=()=>{if((b.dataset.v==='en')===EN)return;st.lang=b.dataset.v;save();location.reload()});
   $('thSeg').querySelectorAll('button').forEach(b=>b.onclick=()=>{st.theme=b.dataset.v;save();applyTheme();$('setBtn').click()});
   $('sdSeg').querySelectorAll('button').forEach(b=>b.onclick=()=>{st.sound=b.dataset.v==='1';save();$('setBtn').click()});
+  $('inSeg').querySelectorAll('button').forEach(b=>b.onclick=()=>{st.inst=b.dataset.v;st.seen.inst=1;save();$('setBtn').click()});
   $('expB').onclick=()=>{sfx('tap');codeSheet()};
   $('hwB').onclick=()=>{sfx('tap');hwMaker()};
   function showRaw(t){$('sheet').insertAdjacentHTML('beforeend',`<textarea readonly style="width:100%;height:90px;margin-top:10px;direction:ltr;font-size:12px">${t.replace(/</g,'&lt;')}</textarea>`)}
@@ -1771,7 +1989,7 @@ $('setBtn').onclick=()=>{sfx('tap');
     st.unlockAll=!st.unlockAll;save();sfx('ok');toast(st.unlockAll?T('כל הרמות פתוחות','All levels unlocked'):T('הרמות נעולות שוב','Levels locked again'));$('setBtn').click()};
   $('pwOk').onclick=tryPw;$('pwIn').onkeydown=e=>{if(e.key==='Enter')tryPw();else $('pwErr').textContent=''};
   $('impB').onclick=()=>{sfx('tap');importSheet()};
-  $('rstB').onclick=e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure=1;b.textContent=T('בטוח? לחץ שוב','Sure? Tap again');return}st=Object.assign(newDef(),{theme:st.theme,sound:st.sound,lang:st.lang});save();renderHome();$('veil').classList.remove('on');toast(T('ההתקדמות אופסה','Progress reset'))};
+  $('rstB').onclick=e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure=1;b.textContent=T('בטוח? לחץ שוב','Sure? Tap again');return}st=Object.assign(newDef(),{theme:st.theme,sound:st.sound,lang:st.lang,inst:st.inst});save();renderHome();$('veil').classList.remove('on');toast(T('ההתקדמות אופסה','Progress reset'))};
   $('closeSet').onclick=()=>{$('veil').classList.remove('on')};
 };
 
