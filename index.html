@@ -484,7 +484,7 @@ const NOSIG=T('בלי סימנים','No sharps or flats');
 if(EN){document.documentElement.lang='en';document.documentElement.dir='ltr';document.title=APP}
 
 // ===== Strings =====
-const VERSION='v1.43';
+const VERSION='v1.44';
 const S={
   modes:{major:"מז'ור",minor:'מינור',harm:'מינור הרמוני',mel:'מינור מלודי'},
   levels:['קל','בינוני','קשה','קשה מאוד','מאסטר'],
@@ -554,7 +554,7 @@ const keyText=k=>`${tonicName(k)} ${S.modes[k.mode]}`;
 (function staticLang(){if(!EN)return;
   const set=(sel,t)=>document.querySelectorAll(sel).forEach(e=>e.textContent=t);
   set('#s-levels [data-go]',BACK);set('#againBtn','Again!');set('#nextLvBtn','Next level →');
-  set('#s-result [data-go]','Home');set('#hwSend','Send to teacher');set('#s-home .foot','Created by Dean Kilshtein');
+  set('#s-result [data-go]','Home');set('#hwSend','Send to teacher');set('#s-home .foot','Created by Dean Kilstein');
   [['themeBtn','Display mode'],['setBtn','Settings'],['helpLv','Rules'],['quitBtn','Quit'],['lnQuit','Quit']].forEach(([i,a])=>$(i).setAttribute('aria-label',a))})();
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id==='s-'+id));toTop()}
 function toTop(){window.scrollTo(0,0);document.body.scrollTop=0} // v1.39: the body scrolls, not the window
@@ -1295,7 +1295,7 @@ function genMode(l,used){
   const items=shuffle([q.type,...others]).map(ty=>({id:ty,html:tyLabel(q.t,ty),raw:true}));
   return {id:q.id,time:0,
    render(stage){
-    stage.innerHTML=`<div class="q">${T('איזה סולם?','Which scale?')}</div>
+    stage.innerHTML=`<div class="q">${T('איזה סולם?','Which scale?')}</div><div class="hint">${T('התו האדום הוא הטוניקה','The red note is the tonic')}</div>
     <div class="notes">${notes.map((n,j)=>`<span class="n${j===0?' t':''}" style="animation-delay:${j*.06}s" data-i="${j}">${nName(n)}</span>`).join('')}</div>`;
     const els=[...stage.querySelectorAll('.n')];
     choiceBtns(stage,items,q.type,(ok,b)=>ok?good(b):bad(b,scaleWhy(q.t,q.type,parentLineOf(q))));
@@ -1681,7 +1681,7 @@ function warmIv(t,used){
     (PERF.includes(iv.n)?['מוקטנת','זכה','מוגדלת']:['קטנה','גדולה','מוגדלת']).forEach(q=>alt.push(`${IV_NUM[iv.n]} ${q}`));
     [iv.n-1,iv.n+1].filter(x=>x>=2&&x<=8).forEach(x=>alt.push(`${IV_NUM[x]} ${PERF.includes(x)?'זכה':iv.q==='קטנה'?'קטנה':'גדולה'}`));
     shuffle(alt).forEach(x=>names.size<4&&names.add(x));
-    return warmQ('iv'+nName(lo)+name,T('איזה מרווח?','Which interval?'),'',`${nName(lo)} → ${nName(iv.hi)}`,shuffle([...names]).map(x=>({id:x,html:ivWithSym(x),raw:true})),name,why);
+    return warmQ('iv'+nName(lo)+name,T('איזה מרווח?','Which interval?'),EN?`Up from ${L(nName(lo))}`:`מ-${L(nName(lo))} למעלה`,`${nName(lo)} → ${nName(iv.hi)}`,shuffle([...names]).map(x=>({id:x,html:ivWithSym(x),raw:true})),name,why);
   }
   const c=nName(iv.hi);const opts=new Map([[c,iv.hi]]);
   enharm(iv.hi).concat([-1,1].map(s=>({l:iv.hi.l,a:iv.hi.a+s})),[{l:(iv.hi.l+1)%7,a:0},{l:(iv.hi.l+6)%7,a:0}]).filter(fineNote).forEach(m=>opts.size<4&&opts.set(nName(m),m));
